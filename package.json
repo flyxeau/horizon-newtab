@@ -1,0 +1,21 @@
+{
+  "name": "horizon-newtab",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node newtab/build.mjs",
+    "test": "node newtab/test.mjs && node newtab/weather-check.mjs",
+    "screenshots": "node newtab/screenshots.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0",
+    "suncalc": "^2.1.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

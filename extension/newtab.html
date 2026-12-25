@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nouvel onglet · Horizon</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="newtab.css" />
+    <script defer src="newtab.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="identity"
+        ><img class="avatar" alt="" /><strong></strong
+        ><i data-lucide="arrow-up-right"></i
+      ></a>
+      <div class="spacer"></div>
+      <a id="dashboard" hidden title="Ouvrir le dashboard"
+        ><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a
+      >
+      <button
+        id="personal"
+        title="Personnaliser et partager"
+        aria-label="Personnaliser et partager"
+      >
+        <i data-lucide="palette"></i>
+      </button>
+      <button id="theme" title="Changer de thème"></button>
+      <button id="settings" title="Réglages">
+        <i data-lucide="settings"></i>
+      </button>
+    </header>
+    <main>
+      <h1><span id="time"></span><small id="seconds"></small></h1>
+      <div class="today">
+        <div id="date"></div>
+        <button hidden id="forecast"></button
+        ><a
+          id="attribution"
+          href="https://open-meteo.com/"
+          target="_blank"
+          rel="noreferrer"
+          hidden
+          >Open-Meteo</a
+        >
+      </div>
+      <div class="bar" role="search">
+        <i data-lucide="search"></i>
+        <input
+          id="search"
+          autocomplete="off"
+          type="search"
+          placeholder="Recherche ou adresse web"
+          aria-label="Recherche ou adresse web"
+        />
+        <button id="go" title="Rechercher">
+          <i data-lucide="arrow-right"></i>
+        </button>
+        <div id="suggestions" hidden></div>
+      </div>
+      <section>
+        <div class="heading">
+          <h2>Raccourcis</h2>
+          <div class="spacer"></div>
+          <button id="manage"></button
+          ><button id="add" title="Ajouter un raccourci">
+            <i data-lucide="plus"></i>
+          </button>
+        </div>
+        <div id="apps"></div>
+      </section>
+    </main>
+    <div class="art">
+      <canvas width="500" height="104" aria-hidden="true"></canvas>
+    </div>
+    <dialog>
+      <div class="heading">
+        <h2 id="title"></h2>
+        <div class="spacer"></div>
+        <button id="close" title="Fermer"><i data-lucide="x"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <template id="customize-form">
+      <form id="customize">
+        <div class="switcher">
+          <button type="button" aria-pressed="true" id="profileTab">
+            Mon espace</button
+          ><button type="button" aria-pressed="false" id="shareTab">
+            Importer / Exporter
+          </button>
+        </div>
+        <div id="profilePane">
+          <div class="profileEditor">
+            <img id="portrait" alt="Avatar" />
+            <div>
+              <button type="button" id="pickAvatar">Choisir une image</button>
+              <input
+                hidden
+                type="file"
+                id="avatarFile"
+                accept="image/png,image/webp,image/jpeg"
+              />
+              <button type="button" id="removeAvatar">Retirer</button>
+            </div>
+          </div>
+          <label
+            >Nom ou pseudo<input
+              name="nickname"
+              maxlength="60"
+              placeholder="Horizon"
+          /></label>
+          <label
+            >Lien du profil <small>facultatif</small
+            ><input
+              type="url"
+              pattern="https?://.+"
+              name="profileLink"
+              placeholder="https://example.org"
+          /></label>
+          <label
+            >Dashboard <small>laisser vide pour le masquer</small
+            ><input
+              name="dashboard"
+              type="url"
+              pattern="https?://.+"
+              placeholder="https://…"
+          /></label>
+          <fieldset id="palettes">
+            <legend>Palette</legend>
+            <button type="button" data-color="original">Alpin</button>
+            <button type="button" data-color="forest">Forêt</button>
+            <button type="button" data-color="lilac">Lilas</button>
+            <button type="button" data-color="clay">Argile</button>
+          </fieldset>
+          <div class="sun-hours">
+            <label
+              >Icônes<select name="shape">
+                <option value="soft">Arrondies</option>
+                <option value="circle">Rondes</option>
+                <option value="square">Carrées</option>
+              </select></label
+            >
+            <label
+              >Animations<select name="motion">
+                <option value="auto">Automatiques</option>
+                <option value="still">Désactivées</option>
+              </select></label
+            >
+          </div>
+          <div class="actions">
+            <button type="button" id="resetProfile">
+              Réinitialiser le profil
+            </button>
+            <div class="spacer"></div>
+            <button class="primary">Enregistrer</button>
+          </div>
+        </div>
+        <div id="sharePane" hidden>
+          <h3>Importer un thème</h3>
+          <p>
+            Choisis un fichier Horizon pour voir ce qu’il contient avant de
+            l’appliquer.
+          </p>
+          <input
+            hidden
+            type="file"
+            id="themeFile"
+            accept=".json,application/json"
+          />
+          <button type="button" id="pickTheme">
+            <i data-lucide="upload"></i>Choisir un fichier JSON
+          </button>
+          <div id="review" hidden>
+            <p id="contents"></p>
+            <button class="primary" type="button" id="applyTheme">
+              Appliquer le thème
+            </button>
+          </div>
+          <hr />
+          <h3>Exporter mon thème</h3>
+          <p>
+            Le fichier reprend l’apparence enregistrée, l’horloge et les
+            animations. La localisation et les autorisations restent privées.
+          </p>
+          <label class="include"
+            ><input type="checkbox" name="withProfile" /> Ajouter mon nom, mon
+            avatar et mes liens</label
+          >
+          <label class="include"
+            ><input type="checkbox" name="withApps" /> Ajouter mes
+            raccourcis</label
+          >
+          <p id="shareWarning" hidden>
+            Vérifie les liens avant de partager le fichier. Ils peuvent contenir
+            des informations privées.
+          </p>
+          <button type="button" id="download" class="primary">
+            <i data-lucide="download"></i>Exporter en JSON
+          </button>
+        </div>
+        <p role="status" id="themeMessage"></p>
+      </form>
+    </template>
+    <template id="editor-form"
+      ><form>
+        <label
+          >Nom<input
+            name="label"
+            required
+            maxlength="60"
+            autofocus
+            placeholder="Mon service"
+        /></label>
+        <label
+          >Adresse<input
+            type="url"
+            required
+            pattern="https?://.+"
+            name="url"
+            placeholder="https://example.org"
+        /></label>
+        <label
+          >Icône<select name="logo">
+            <option value="">Initiale ou image personnalisée</option>
+          </select></label
+        >
+        <label id="custom"
+          >URL de l’image (facultatif)<input
+            type="url"
+            pattern="https://.+"
+            name="image"
+            placeholder="https://…"
+        /></label>
+        <div class="actions">
+          <button type="button" class="danger" id="delete">Supprimer</button
+          ><button type="button" title="Reculer" id="prev">
+            <i data-lucide="chevron-left"></i></button
+          ><button type="button" title="Avancer" id="next">
+            <i data-lucide="chevron-right"></i>
+          </button>
+          <div class="spacer"></div>
+          <button class="primary">Enregistrer</button>
+        </div>
+      </form></template
+    >
+    <template id="settings-form"
+      ><form>
+        <label
+          >Thème<select name="appearance">
+            <option value="auto">Suivre le navigateur</option>
+            <option value="light">Clair</option>
+            <option value="dark">Sombre</option>
+          </select></label
+        >
+        <label
+          >Lieu et horaires du soleil<select name="solar">
+            <option value="auto">Ma position · automatique</option>
+            <option value="manual">Horaires manuels</option>
+          </select></label
+        >
+        <p id="solarInfo" role="status"></p>
+        <div class="sun-hours">
+          <label>Lever du soleil<select name="rise"></select></label
+          ><label>Coucher du soleil<select name="set"></select></label>
+        </div>
+        <label>Météo du paysage<select name="weather"></select></label>
+        <p id="weatherInfo" role="status"></p>
+        <label
+          >Horloge<select name="seconds">
+            <option value="no">Heures et minutes</option>
+            <option value="yes">Avec les secondes</option>
+          </select></label
+        >
+        <p>
+          Les raccourcis sont propres à ce nouvel onglet. Utilise Gérer pour
+          adapter les adresses d’exemple et leur ordre.
+        </p>
+        <div class="credits">
+          <span
+            >Créé par
+            <a
+              href="https://flyxo.pro/"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Axel Drelon <i data-lucide="arrow-up-right"></i></a></span
+          ><button class="primary">Enregistrer</button>
+        </div>
+      </form></template
+    >
+  </body>
+</html>

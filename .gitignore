@@ -1,0 +1,7 @@
+node_modules/
+dist/
+extension/newtab.js
+newtab/meteo.png
+.DS_Store
+.env*
+*.horizon.json

@@ -1,0 +1,72 @@
+<div align="center">
+  <img src="assets/horizon.png" width="100%" alt="Horizon • Un paysage à chaque nouvel onglet" />
+  <br><br>
+  <a href="#installation"><b>Installation</b></a> &nbsp; · &nbsp;
+  <a href="#personnalisation"><b>Personnalisation</b></a> &nbsp; · &nbsp;
+  <a href="PRIVACY.md"><b>Confidentialité</b></a> &nbsp; · &nbsp;
+  <a href="BUILD.md"><b>Développement</b></a>
+</div>
+
+<br>
+
+**Horizon** remplace le nouvel onglet de Firefox et Chrome par un paysage en pixel art. Le soleil traverse les montagnes au fil des heures. Le soir, les étoiles apparaissent au-dessus des sapins.
+
+L’horloge, les raccourcis et les animations fonctionnent hors ligne. La barre de recherche utilise le moteur par défaut du navigateur.
+
+<table>
+<tr><td width="50%"><img src="assets/matin.png" alt="Horizon à l’aube en mode clair"></td><td width="50%"><img src="assets/nuit.png" alt="Horizon sous un ciel étoilé en mode sombre"></td></tr>
+<tr><td align="center"><b>07 h 12</b> · Lever du soleil</td><td align="center"><b>22 h 35</b> · Nuit étoilée</td></tr>
+</table>
+
+## Le paysage suit la journée
+
+Choisis une ville dans les réglages ou autorise ta position pour suivre les horaires du soleil au fil des saisons. Tu peux aussi garder des horaires fixes. Les thèmes clair et sombre suivent le navigateur, indépendamment de la lumière du ciel.
+
+Le vent déplace les nuages, les flocons dérivent et la brume se glisse entre les crêtes. Les animations se mettent en pause quand l’onglet est masqué et respectent la préférence de réduction des mouvements.
+
+![Aperçus des nuages, de la pluie, du brouillard, de la neige, de l’orage et du ciel dégagé](assets/meteo.png)
+
+> La météo en direct est facultative. Une fois activée, elle utilise [Open-Meteo](https://open-meteo.com/) avec des coordonnées arrondies. Les six ambiances ci-dessus sont des simulations locales.
+
+## Installation
+
+Les versions de développement sont disponibles dans [Releases](https://github.com/flyxeau/horizon-newtab/releases). Les liens vers les boutiques seront ajoutés après validation.
+
+| Navigateur | Essayer la version de développement |
+| --- | --- |
+| **Firefox** | Ouvre `about:debugging#/runtime/this-firefox`, choisis **Charger un module complémentaire temporaire** et sélectionne `horizon-firefox.xpi`. Firefox retire cette version non signée au redémarrage. |
+| **Chrome** | Décompresse `horizon-chrome.zip`. Dans `chrome://extensions`, active le **Mode développeur**, choisis **Charger l’extension non empaquetée** et sélectionne le dossier décompressé. |
+
+## Personnalisation
+
+<img src="assets/style.png" width="47%" align="right" alt="Personnalisation du profil et des couleurs">
+
+**Palette** · Choisis un avatar, un pseudo et une forme d’icônes. Les quatre palettes Alpin, Forêt, Lilas et Argile changent les couleurs du paysage et de l’interface.
+
+**Raccourcis** · Ajoute tes sites avec le bouton **+**. Clique sur **Gérer** pour modifier leur adresse, leur icône ou leur ordre.
+
+**Thèmes** · Exporte ton style en JSON pour le partager. Le profil et les raccourcis restent exclus par défaut. Vérifie les liens si tu choisis de les joindre.
+
+<br clear="right">
+
+### Au clavier
+
+| Touche | Action |
+| --- | --- |
+| <kbd>/</kbd> | Placer le curseur dans la recherche quand la page a le focus |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Parcourir les raccourcis suggérés |
+| <kbd>Entrée</kbd> | Ouvrir la sélection, visiter une adresse ou lancer une recherche |
+| <kbd>Échap</kbd> | Fermer les suggestions ou la fenêtre de réglages |
+
+## Sous le capot
+
+Le panorama est dessiné dans Canvas avec JavaScript. Les montagnes sont mises en cache et le ciel évolue à huit images par seconde. Aucun compte Horizon ni serveur personnel n’est nécessaire.
+
+- [Compiler et tester les deux extensions](BUILD.md)
+- [Consulter les données utilisées](PRIVACY.md)
+- [Voir les bibliothèques et les crédits](CREDITS.md)
+- [Signaler un problème](https://github.com/flyxeau/horizon-newtab/issues)
+
+---
+
+<div align="center">Créé par <a href="https://flyxo.pro/"><b>Axel Drelon</b></a> · <a href="https://github.com/flyxeau">@flyxeau</a></div>
