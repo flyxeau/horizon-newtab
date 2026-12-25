@@ -67,7 +67,6 @@ manifest.browser_specific_settings = {
       optional: ["locationInfo"],
     },
   },
-  gecko_android: { strict_min_version: "142.0" },
 };
 await writeFile(
   join(firefox, "manifest.json"),
