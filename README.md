@@ -1,6 +1,7 @@
 <div align="center">
   <img src="assets/horizon.png" width="100%" alt="Horizon • Un paysage à chaque nouvel onglet" />
   <br><br>
+  <a href="https://addons.mozilla.org/fr/firefox/addon/horizon-newtab-flyxeau/"><img src="https://img.shields.io/badge/Installer_sur_Firefox-5930A6?style=for-the-badge&amp;logo=firefoxbrowser&amp;logoColor=white" alt="Installer sur Firefox" /></a> &nbsp;
   <a href="https://chromewebstore.google.com/detail/ljognebedhcbceamknfhkjdopieopgcl"><img src="https://img.shields.io/badge/Installer_sur_Chrome-2457B8?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Installer sur Chrome" /></a>
   <br><br>
   <a href="#installation"><b>Installation</b></a> &nbsp; · &nbsp;
@@ -34,7 +35,7 @@ Le vent déplace les nuages, les flocons dérivent et la brume se glisse entre l
 
 **Chrome** · Ouvre la [fiche d’Horizon sur le Chrome Web Store](https://chromewebstore.google.com/detail/ljognebedhcbceamknfhkjdopieopgcl), clique sur **Ajouter à Google Chrome** et confirme l’installation. Ouvre ensuite un nouvel onglet.
 
-**Firefox** · La version pour ordinateur attend la validation de Mozilla.
+**Firefox** · Sur ordinateur, ouvre la [fiche d’Horizon sur Firefox Add-ons](https://addons.mozilla.org/fr/firefox/addon/horizon-newtab-flyxeau/), clique sur **Ajouter à Firefox** et confirme l’installation. Ouvre ensuite un nouvel onglet.
 
 ### Versions de développement
 
