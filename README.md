@@ -91,3 +91,5 @@ Le panorama est dessiné dans Canvas avec JavaScript. Les montagnes sont mises e
 ---
 
 <div align="center">Créé par <a href="https://flyxo.pro/"><b>Axel Drelon</b></a> · <a href="https://github.com/flyxeau">@flyxeau</a></div>
+
+[Publier une mise à jour avec GitHub Actions](.github/PUBLICATION.md)

@@ -1,0 +1,74 @@
+name: Horizon • Publication
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: horizon-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    uses: ./.github/workflows/check.yml
+
+  firefox:
+    if: github.event_name == 'push' && github.event.created && github.repository == 'flyxeau/horizon-newtab'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: firefox
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26.15.1'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: horizon
+          path: dist
+      - run: npm ci --prefix .github/firefox --ignore-scripts && unzip -q dist/horizon-firefox.xpi -d dist/firefox
+      - if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        name: Submit listed version and sources to Mozilla
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          test -n "$WEB_EXT_API_KEY" && test -n "$WEB_EXT_API_SECRET" || exit 1
+          .github/firefox/node_modules/.bin/web-ext sign --source-dir dist/firefox --channel listed --upload-source-code dist/horizon-sources.zip --approval-timeout 0
+
+  chrome:
+    if: github.event_name == 'push' && github.event.created && github.repository == 'flyxeau/horizon-newtab'
+    needs: build
+    runs-on: ubuntu-latest
+    environment: chrome
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: horizon
+          path: dist
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        id: auth
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          create_credentials_file: false
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+      - if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        name: Submit update to Chrome Web Store
+        env:
+          CWS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          CWS_PUBLISHER_ID: ${{ vars.CWS_PUBLISHER_ID }}
+        run: node .github/chrome.mjs
