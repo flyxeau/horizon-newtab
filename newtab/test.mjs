@@ -39,6 +39,18 @@ try {
   assert.equal(data.style.palette, "forest");
   assert.deepEqual(Object.keys(data), ["format", "version", "style"]);
   await p.click("#close");
+  // A second row must not flatten the moon or push the scene off screen.
+  await p.evaluate(() => {
+    const apps = document.querySelector("#apps");
+    for (const app of [...apps.children]) apps.append(app.cloneNode(true));
+  });
+  for (const [width, height] of [[1710, 896], [1366, 768], [1280, 720], [2400, 860]]) {
+    await p.setViewportSize({ width, height });
+    const scene = await p.locator(".art canvas").boundingBox();
+    assert.ok(Math.abs(scene.height - scene.width * 104 / 500) < 1);
+    assert.ok(await p.evaluate(() => document.body.scrollHeight <= innerHeight));
+  }
+  await p.reload();
   await p.fill("#search", "git");
   await p.waitForSelector("#suggestions a");
   await ctx.route("https://**", (r) => r.fulfill({ body: "Test" }));

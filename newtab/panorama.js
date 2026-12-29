@@ -1,7 +1,23 @@
 import { atmosphere } from "./effects";
 import { lighting } from "./light";
-function scene(canvas, dark, now, weather) {
-  const { colors, sun, moon, night, sunlight } = lighting(now, dark);
+// Use one small tile instead of updating a full-screen canvas every frame.
+function starTile() {
+  let seed = 907;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const tile = document.createElement("canvas");
+  tile.width = 853;
+  tile.height = 577;
+  const ctx = tile.getContext("2d");
+  ctx.fillStyle = "#e0eaff";
+  for (let i = 0; i < 80; i++) {
+    ctx.globalAlpha = 0.18 + rand() * 0.43;
+    const size = i % 4 ? 1 : 2;
+    ctx.fillRect(Math.floor(rand() * tile.width), Math.floor(rand() * tile.height), size, size);
+  }
+  return "url(" + tile.toDataURL() + ")";
+}
+function scene(canvas, dark, now, weather, onLight) {
+  const { colors, sun, moon, night, sunlight, tint } = lighting(now, dark);
   const [
     sky,
     horizon,
@@ -15,7 +31,14 @@ function scene(canvas, dark, now, weather) {
     pines,
     ink,
   ] = colors;
-  const effects = atmosphere(weather, dark, night);
+  const effects = atmosphere(weather, dark, night, tint);
+  const body = document.body;
+  body.style.setProperty("--sky", sky);
+  body.style.setProperty("--night-fade", night * 0.62);
+  body.style.setProperty("--stars", night * effects.visibility ** 2);
+  if (dark && night && !body.style.getPropertyValue("--constellations"))
+    body.style.setProperty("--constellations", starTile());
+  onLight(night > 0.5);
   const foreground = canvas.cloneNode(false);
   let c = foreground.getContext("2d");
   let seed = 430;
@@ -57,6 +80,7 @@ function scene(canvas, dark, now, weather) {
     c.fillRect(0, 0, 500, 104);
     if (night)
       stars.forEach(([x, y], i) => {
+        if ((x - moon.x) ** 2 + (y - moon.y) ** 2 < 14 ** 2) return;
         c.globalAlpha =
           night *
           effects.visibility *
@@ -69,10 +93,20 @@ function scene(canvas, dark, now, weather) {
       c.globalAlpha = alpha;
       for (let i = -radius; i <= radius; i++) {
         const w = Math.round(Math.sqrt(radius * radius + radius / 2 - i * i));
-        box(x - w, y + i, 2 * w, 1, color);
+        box(x - w, y + i, 2 * w + 1, 1, color);
       }
     }
     disc(sun, 16, solar, sunlight * effects.visibility);
+    if (night) {
+      const glow = c.createRadialGradient(moon.x, moon.y, 8, moon.x, moon.y, 36);
+      glow.addColorStop(0, "#ffe8b639");
+      glow.addColorStop(1, "#ffe8b600");
+      c.fillStyle = glow;
+      for (let y = Math.max(0, moon.y - 36); y < moon.y + 36; y++) {
+        c.globalAlpha = night * effects.visibility * Math.min(1, y / 12);
+        c.fillRect(moon.x - 36, y, 72, 1);
+      }
+    }
     disc(moon, 12, "#fff1c8", night * effects.visibility);
     c.globalAlpha = 1;
     clouds.forEach(({ x, strips }, i) => {
@@ -261,13 +295,13 @@ function scene(canvas, dark, now, weather) {
   gradient.addColorStop(1, horizon);
   return frame;
 }
-export function landscape(canvas, dark, weather) {
+export function landscape(canvas, dark, weather, onLight) {
   let minute, draw;
   function frame(t) {
     const now = new Date();
     const key = Math.floor(now.getTime() / 60000);
     if (minute !== key) {
-      draw = scene(canvas, dark, now, weather);
+      draw = scene(canvas, dark, now, weather, onLight);
       minute = key;
     }
     draw(t);

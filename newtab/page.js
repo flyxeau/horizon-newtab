@@ -13,9 +13,17 @@ import {
   ArrowUpRight,
   Search,
   Palette,
+  CloudRain,
+  Snowflake,
+  CloudFog,
+  CloudLightning,
+  Cloud,
   Upload,
   Download,
   Moon,
+  Clock,
+  Sunrise,
+  Sunset,
   Sun,
   Settings,
   LayoutDashboard,
@@ -34,9 +42,17 @@ const icons = () =>
       ArrowUpRight,
       Search,
       Palette,
+      CloudRain,
+      Snowflake,
+      CloudFog,
+      CloudLightning,
+      Cloud,
       Upload,
       Download,
       Moon,
+      Clock,
+      Sunrise,
+      Sunset,
       Sun,
       Settings,
       LayoutDashboard,
@@ -68,12 +84,28 @@ function theme() {
   const dark = mode === "auto" ? browserTheme.matches : mode === "dark";
   stopLandscape?.();
   const w = meteo.weather();
-  stopLandscape = landscape($("canvas"), dark, w);
   const report = $("#forecast");
   $("#attribution").hidden = meteo.mode() !== "live";
   report.hidden = meteo.mode() === "off";
   report.textContent =
     meteo.mode() === "live" ? meteo.label(w) : "Aperçu · " + meteo.label(w);
+  let lastSymbol;
+  stopLandscape = landscape($("canvas"), dark, w, (night) => {
+    if (report.hidden) return;
+    const symbol = {
+      cloud: "cloud",
+      rain: "cloud-rain",
+      storm: "cloud-lightning",
+      snow: "snowflake",
+      fog: "cloud-fog",
+      clear: night ? "moon" : "sun",
+    }[w.kind] || "cloud";
+    if (symbol === lastSymbol) return;
+    lastSymbol = symbol;
+    report.firstElementChild?.remove();
+    report.prepend(icon(symbol));
+    icons();
+  });
   report.title =
     meteo.mode() === "live"
       ? meteo.place() + " · Open-Meteo"

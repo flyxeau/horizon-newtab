@@ -55,6 +55,28 @@ try {
   await p.click("#personal");
   await capture("style");
   await p.click("#close");
+  for (const [palette, scheme, weather, name] of [
+    ["original", "dark", "off", "alpin"],
+    ["forest", "dark", "cloud", "foret"],
+    ["lilac", "light", "rain", "lilas"],
+    ["clay", "light", "off", "argile"],
+  ]) {
+    await p.evaluate(([color, mode]) => {
+      localStorage.tabPalette = color;
+      localStorage.weatherMode = mode;
+    }, [palette, weather]);
+    await scene(23, 15, scheme);
+    await capture(name);
+    if (palette === "forest") {
+      await p.click("#settings");
+      await capture("reglages");
+      await p.click("#close");
+    }
+  }
+  await p.evaluate(() => {
+    localStorage.removeItem("tabPalette");
+    localStorage.removeItem("weatherMode");
+  });
   await scene(18, 47, "dark");
   const font =
     "data:font/woff2;base64," +

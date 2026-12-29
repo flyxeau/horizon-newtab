@@ -21,6 +21,18 @@ L’horloge, les raccourcis et les animations fonctionnent hors ligne. La barre 
 <tr><td align="center"><b>07 h 12</b> · Lever du soleil</td><td align="center"><b>22 h 35</b> · Nuit étoilée</td></tr>
 </table>
 
+## Les quatre palettes de la version 1.5
+
+À 23 h 15, le même paysage prend quatre teintes. La palette colore aussi les nuages, la pluie et les fenêtres de réglages. En mode clair, le ciel nocturne se fond progressivement derrière les raccourcis.
+
+| Alpin · Bleu glacier | Forêt · Vert sapin |
+| :---: | :---: |
+| ![Alpin sous les étoiles](assets/alpin.png) | ![Forêt sous les nuages](assets/foret.png) |
+| **Lilas · Lavande** | **Argile · Terre cuite** |
+| ![Lilas sous la pluie](assets/lilas.png) | ![Argile au clair de lune](assets/argile.png) |
+
+Le panorama garde ses proportions quand tu ajoutes une deuxième rangée de raccourcis. La météo s’affiche en haut à droite pour laisser la date centrée sous l’horloge.
+
 ## Le paysage suit la journée
 
 Choisis une ville dans les réglages ou autorise ta position pour suivre les horaires du soleil au fil des saisons. Tu peux aussi garder des horaires fixes. Les thèmes clair et sombre suivent le navigateur, indépendamment de la lumière du ciel.
@@ -48,15 +60,15 @@ Télécharge l’archive de ton navigateur dans [Releases](https://github.com/fl
 
 ## Personnalisation
 
-<img src="assets/style.png" width="47%" align="right" alt="Personnalisation du profil et des couleurs">
+| Mon espace | Réglages |
+| :---: | :---: |
+| ![Personnalisation du profil et des couleurs](assets/style.png) | ![Horloge, horaires du soleil et météo avec la palette Forêt](assets/reglages.png) |
 
 **Palette** · Choisis un avatar, un pseudo et une forme d’icônes. Les quatre palettes Alpin, Forêt, Lilas et Argile changent les couleurs du paysage et de l’interface.
 
 **Raccourcis** · Ajoute tes sites avec le bouton **+**. Clique sur **Gérer** pour modifier leur adresse, leur icône ou leur ordre.
 
 **Thèmes** · Exporte ton style en JSON pour le partager. Le profil et les raccourcis restent exclus par défaut. Vérifie les liens si tu choisis de les joindre.
-
-<br clear="right">
 
 ### Au clavier
 

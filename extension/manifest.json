@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Horizon · Nouvel onglet",
   "description": "Horloge, recherche web et raccourcis personnalisables sur fond de paysage animé.",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "permissions": [
     "geolocation",
     "search"

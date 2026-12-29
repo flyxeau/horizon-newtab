@@ -67,6 +67,10 @@ try {
   await p.reload();
   await p.getByText("6 °C · Pluie", { exact: true }).waitFor();
   assert.equal(calls, 1);
+  assert.ok(await p.locator("header #forecast svg").isVisible());
+  assert.ok(await p.locator("#attribution").isVisible());
+  const date = await p.locator("#date").boundingBox();
+  assert.ok(Math.abs(date.x + date.width / 2 - p.viewportSize().width / 2) < 1);
   await p.evaluate(() => {
     const w = JSON.parse(localStorage.weatherRecord);
     w.retry = 0;

@@ -3,7 +3,7 @@ import { solarPhase } from "./solar";
 // Sky, horizon, clouds, sun, distant peaks, near peaks, woods, pines, silhouettes.
 const palettes = {
   night: [
-    "65749f b1a5c5 64709a ffe6bf 68769a 526182 414e72 343f5c 28324e 19243c 10182a",
+    "8391b6 303854 64709a ffe6bf 68769a 526182 414e72 343f5c 28324e 19243c 10182a",
     "202840 555779 37415c ffe6bf 535f81 414d70 354364 2a3756 222e47 131e30 090e19",
   ],
   dawn: [
@@ -33,33 +33,37 @@ const numbers = Object.fromEntries(
     ),
   ]),
 );
+// Shadow, midtone and highlight anchors shared by scenery and weather.
+const ramps = {
+  original: [[2, 6, 15], [33, 65, 110], [83, 141, 200], [158, 204, 239], [251, 253, 255]],
+  forest: [[2, 10, 9], [21, 78, 64], [68, 149, 113], [146, 211, 176], [249, 255, 246]],
+  lilac: [[11, 6, 20], [75, 54, 111], [147, 112, 193], [204, 182, 232], [255, 250, 255]],
+  clay: [[15, 7, 7], [104, 49, 37], [180, 103, 77], [235, 174, 137], [255, 252, 240]],
+};
 export function lighting(now, dark) {
   const { morning, delta, dayProgress, nightProgress } = solarPhase(now);
   const glow = morning ? "dawn" : "dusk";
   const a = numbers[delta < 0 ? "night" : glow][+dark];
   const b = numbers[delta < 0 ? glow : "day"][+dark];
   const blend = delta < 0 ? smooth(1 + delta / 1.1) : smooth(delta / 1.8);
-  const tones = {
-    forest: [0.48, 1, 0.76],
-    clay: [1, 0.57, 0.37],
-    lilac: [0.82, 0.57, 1],
+  // Preserve the warm light around sunrise and sunset, especially in the sky.
+  const warmth = delta < 0 ? blend : 1 - blend;
+  const ramp = ramps[localStorage.tabPalette] || ramps.original;
+  const tint = (rgb, strength = 0.88) => {
+    const level = (rgb[0] * 0.21 + rgb[1] * 0.72 + rgb[2] * 0.07) / 64;
+    const i = Math.floor(level);
+    const channels = rgb.map((value, j) => {
+      const base = ramp[i][j];
+      const target = base + (level - i) * (ramp[i + 1][j] - base);
+      return Math.round(value + (target - value) * strength);
+    });
+    return "rgb(" + channels.join(",") + ")";
   };
-  const tone = tones[localStorage.tabPalette];
-  const colors = a.map(
-    (rgb, i) =>
-      "rgb(" +
-      rgb
-        .map((v, j) => {
-          const channel = v + (b[i][j] - v) * blend;
-          if (!tone || i === 3) return Math.round(channel);
-          const brightness = Math.min(1, channel / 120);
-          return Math.round(
-            channel * (0.6 + 0.32 * tone[j]) + 17 * brightness * tone[j],
-          );
-        })
-        .join(",") +
-      ")",
-  );
+  const colors = a.map((rgb, i) => {
+    const mixed = rgb.map((v, j) => v + (b[i][j] - v) * blend);
+    if (i === 3) return tint(mixed, 0);
+    return tint(mixed, 0.88 - warmth * (i < 3 ? 0.72 : 0.38));
+  });
   const sun = {
     x: Math.round(139 + 195 * dayProgress),
     y: Math.round(
@@ -72,6 +76,7 @@ export function lighting(now, dark) {
   };
   return {
     colors,
+    tint,
     sun,
     moon,
     night: smooth(-delta / 0.95),
