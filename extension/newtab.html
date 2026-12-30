@@ -19,7 +19,16 @@
       <a id="dashboard" hidden title="Ouvrir le dashboard"
         ><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a
       >
-      <button id="studio" title="Studio" aria-label="Studio">
+      <button
+        id="tools"
+        title="Notes et minuteur"
+        aria-label="Notes et minuteur"
+      >
+        <i data-lucide="notebook-pen"></i><span hidden id="countdown"></span>
+      </button>
+      <button id="library" title="Applications" aria-label="Applications">
+        <i data-lucide="layout-grid"></i></button
+      ><button id="studio" title="Studio" aria-label="Studio">
         <i data-lucide="sliders-horizontal"></i><span>Studio</span>
       </button>
       <button
@@ -39,11 +48,21 @@
         <span id="time"></span
         ><span id="split" aria-hidden="true"
           ><span id="hours"></span><span id="minutes"></span></span
-        ><span id="face" aria-hidden="true"
-          ><b id="hour"></b><b id="minute"></b><b id="second"></b></span
+        ><svg id="face" aria-hidden="true" viewBox="-60 -60 120 120">
+          <circle r="58" class="rim" />
+          <g id="ticks"></g>
+          <g id="numbers"></g>
+          <g stroke="currentColor" stroke-linecap="round">
+            <line id="hour" y2="-26" stroke-width="4.6" />
+            <line id="minute" y2="-40" stroke-width="2.8" />
+            <line id="second" y1="9" y2="-44" stroke-width="1.25" />
+          </g>
+          <circle r="3.9" fill="currentColor" />
+          <circle r="1.8" class="pin" /></svg
         ><small id="seconds"></small><small id="period"></small>
       </h1>
       <div id="date"></div>
+      <div id="world" hidden></div>
       <div class="bar" role="search">
         <i data-lucide="search"></i>
         <input
@@ -61,7 +80,10 @@
       </div>
       <section>
         <div class="heading">
-          <h2>Raccourcis</h2>
+          <h2>Épinglées</h2>
+          <button id="allApps">
+            Toutes les apps<i data-lucide="chevron-right"></i>
+          </button>
           <div class="spacer"></div>
           <button id="manage"></button
           ><button id="add" title="Ajouter un raccourci">
@@ -69,6 +91,7 @@
           </button>
         </div>
         <div id="apps"></div>
+        <div id="pages" hidden></div>
       </section>
     </main>
     <div class="art">
@@ -213,6 +236,31 @@
         <p role="status" id="themeMessage"></p>
       </form>
     </template>
+    <template id="library-template">
+      <div id="libraryPage">
+        <nav id="appNav" aria-label="Applications"></nav>
+        <div class="appContent">
+          <div class="appToolbar">
+            <label
+              ><i data-lucide="search"></i
+              ><input
+                id="filterApps"
+                type="search"
+                placeholder="Rechercher une app…"
+                aria-label="Rechercher une app…"
+                autofocus
+            /></label>
+            <button class="primary" id="newApp">
+              <i data-lucide="plus"></i>Ajouter
+            </button>
+          </div>
+          <div class="appSummary">
+            <h3 id="appScope"></h3>
+            <span id="appCount"></span>
+          </div>
+          <div id="appCollection"></div>
+        </div></div
+    ></template>
     <template id="editor-form"
       ><form>
         <label
@@ -251,6 +299,12 @@
             name="image"
             placeholder="https://…"
         /></label>
+        <label class="toggle"
+          >Épingler à l’accueil<input
+            type="checkbox"
+            role="switch"
+            name="pinned"
+        /></label>
         <div class="actions">
           <button type="button" class="danger" id="delete">Supprimer</button
           ><button type="button" title="Reculer" id="prev">
@@ -265,6 +319,15 @@
     >
     <template id="settings-form"
       ><form id="preferences">
+        <label
+          >Langue<select name="language">
+            <option value="auto">Suivre le navigateur</option>
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+          </select></label
+        >
         <div class="preference-pair">
           <label
             ><span><i data-lucide="palette"></i>Thème</span>
@@ -317,140 +380,337 @@
         </div>
       </form></template
     >
-    <template id="folder-template"><div id="folderApps"></div></template>
+    <template id="tools-template"
+      ><div id="workbench">
+        <div class="timerRow">
+          <strong id="remaining"></strong
+          ><select id="duration" aria-label="Durée">
+            <option value="5">5 min</option>
+            <option value="15">15 min</option>
+            <option value="25" selected>25 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+          </select>
+        </div>
+        <div class="timerRow">
+          <button class="primary" id="startTimer">Démarrer</button
+          ><button id="resetTimer">Réinitialiser</button>
+        </div>
+        <label
+          >Bloc-notes<textarea
+            id="notes"
+            rows="6"
+            maxlength="16000"
+            placeholder="Une idée à garder…"
+          ></textarea>
+        </label>
+        <small id="noteStatus" role="status">Enregistré sur cet appareil</small
+        ><button hidden id="replaceNote">Charger la dernière note</button>
+      </div></template
+    ><template id="folder-template"><div id="folderApps"></div></template>
     <template id="studio-template"
       ><form id="studioForm">
-        <fieldset class="presets">
-          <legend>Palette</legend>
-          <button type="button" data-preset="original">Alpin</button
-          ><button type="button" data-preset="forest">Forêt</button
-          ><button type="button" data-preset="lilac">Lilas</button
-          ><button type="button" data-preset="clay">Argile</button>
-        </fieldset>
-        <fieldset class="swatches">
-          <legend>Accent</legend>
-          <button
-            type="button"
-            title="Palette"
-            aria-label="Palette"
-            data-accent="default"
-          ></button
-          ><button
-            type="button"
-            title="Menthe"
-            aria-label="Menthe"
-            data-accent="mint"
-          ></button
-          ><button
-            type="button"
-            title="Rose"
-            aria-label="Rose"
-            data-accent="rose"
-          ></button
-          ><button
-            type="button"
-            title="Abricot"
-            aria-label="Abricot"
-            data-accent="amber"
-          ></button
-          ><button
-            type="button"
-            title="Ciel"
-            aria-label="Ciel"
-            data-accent="blue"
-          ></button
-          ><button
-            type="button"
-            title="Violet"
-            aria-label="Violet"
-            data-accent="violet"
-          ></button>
-        </fieldset>
-        <fieldset class="dials">
-          <legend>Horloge</legend>
-          <button type="button" data-dial="mono"><span>09:41</span>Mono</button
-          ><button type="button" data-dial="modern">
-            <span>09:41</span>Geist</button
-          ><button type="button" data-dial="split">
-            <span><b>09</b> <b>41</b></span
-            >Volets</button
-          ><button type="button" data-dial="analog">
-            <span><i data-lucide="clock"></i></span>Cadran
+        <div class="studioTabs">
+          <button type="button" data-panel="clockPane">Horloge</button
+          ><button type="button" data-panel="lookPane">Apparence</button
+          ><button type="button" data-panel="appsPane">Apps</button
+          ><button type="button" data-panel="scenePane">Paysage</button>
+        </div>
+        <div id="clockPane" hidden>
+          <fieldset class="dials">
+            <legend>Horloge</legend>
+            <button type="button" data-dial="mono">
+              <span>09:41</span>Mono</button
+            ><button type="button" data-dial="modern">
+              <span>09:41</span>Geist</button
+            ><button type="button" data-dial="split">
+              <span><b>09</b> <b>41</b></span
+              >Volets</button
+            ><button type="button" data-dial="analog">
+              <span><i data-lucide="clock"></i></span>Cadran
+            </button>
+          </fieldset>
+          <fieldset class="segments">
+            <legend>Taille</legend>
+            <button type="button" data-choice="size" value="small">
+              Petite</button
+            ><button type="button" data-choice="size" value="normal">
+              Normale</button
+            ><button type="button" data-choice="size" value="large">
+              Grande
+            </button>
+          </fieldset>
+          <fieldset class="segments">
+            <legend>Style du cadran</legend>
+            <button type="button" data-choice="faceStyle" value="markers">
+              Index</button
+            ><button type="button" data-choice="faceStyle" value="numbers">
+              Chiffres</button
+            ><button type="button" data-choice="faceStyle" value="bare">
+              Épuré
+            </button>
+          </fieldset>
+          <fieldset class="segments">
+            <legend>Typographie</legend>
+            <button type="button" data-choice="fontStyle" value="default">
+              Par défaut</button
+            ><button type="button" data-choice="fontStyle" value="serif">
+              Sérif</button
+            ><button type="button" data-choice="fontStyle" value="bold">
+              Gras</button
+            ><button type="button" data-choice="fontStyle" value="thin">
+              Fine
+            </button>
+          </fieldset>
+          <label class="toggle"
+            >Format 12 heures<input
+              type="checkbox"
+              role="switch"
+              name="format"
+              data-on="12"
+              data-off="24" /></label
+          ><label class="toggle"
+            >Secondes<input
+              type="checkbox"
+              role="switch"
+              name="seconds"
+              data-on="yes"
+              data-off="no" /></label
+          ><label class="toggle"
+            >Date<input
+              type="checkbox"
+              role="switch"
+              name="date"
+              data-on="full"
+              data-off="none"
+          /></label>
+          <fieldset class="segments">
+            <button type="button" data-choice="date" value="full">
+              Complète</button
+            ><button type="button" data-choice="date" value="short">
+              Sans année
+            </button>
+          </fieldset>
+          <label class="toggle"
+            >Deuxième fuseau<input
+              type="checkbox"
+              role="switch"
+              name="zone"
+              data-on="Europe/Paris"
+              data-off="off" /></label
+          ><select name="worldZone" aria-label="Deuxième fuseau"></select>
+        </div>
+        <div id="lookPane" hidden>
+          <fieldset class="presets">
+            <legend>Palette</legend>
+            <button type="button" data-preset="original">Alpin</button
+            ><button type="button" data-preset="forest">Forêt</button
+            ><button type="button" data-preset="lilac">Lilas</button
+            ><button type="button" data-preset="clay">Argile</button>
+          </fieldset>
+          <fieldset class="swatches">
+            <legend>Accent</legend>
+            <button
+              type="button"
+              title="Palette"
+              aria-label="Palette"
+              data-accent="default"
+            ></button
+            ><button
+              type="button"
+              title="Menthe"
+              aria-label="Menthe"
+              data-accent="mint"
+            ></button
+            ><button
+              type="button"
+              title="Rose"
+              aria-label="Rose"
+              data-accent="rose"
+            ></button
+            ><button
+              type="button"
+              title="Abricot"
+              aria-label="Abricot"
+              data-accent="amber"
+            ></button
+            ><button
+              type="button"
+              title="Ciel"
+              aria-label="Ciel"
+              data-accent="blue"
+            ></button
+            ><button
+              type="button"
+              title="Violet"
+              aria-label="Violet"
+              data-accent="violet"
+            ></button>
+          </fieldset>
+          <label class="picker"
+            >Accent personnalisé<input
+              name="customColor"
+              type="color"
+              value="#719afe"
+          /></label>
+          <fieldset class="segments">
+            <legend>Thème</legend>
+            <button type="button" data-choice="appearance" value="auto">
+              Automatique</button
+            ><button type="button" data-choice="appearance" value="light">
+              Clair</button
+            ><button type="button" data-choice="appearance" value="dark">
+              Sombre
+            </button>
+          </fieldset>
+          <label class="toggle"
+            >Barre de recherche<input
+              type="checkbox"
+              role="switch"
+              name="showSearch"
+              data-on="yes"
+              data-off="no" /></label
+          ><label class="toggle"
+            >Notes et minuteur<input
+              type="checkbox"
+              role="switch"
+              name="showTools"
+              data-on="yes"
+              data-off="no" /></label
+          ><label class="toggle"
+            >Profil<input
+              type="checkbox"
+              role="switch"
+              name="showIdentity"
+              data-on="yes"
+              data-off="no"
+          /></label>
+        </div>
+        <div id="scenePane" hidden>
+          <label class="toggle"
+            >Paysage<input
+              type="checkbox"
+              role="switch"
+              name="scene"
+              data-on="show"
+              data-off="hide"
+          /></label>
+          <div id="landscapeControls">
+            <fieldset class="segments landscapes">
+              <legend>Saison</legend>
+              <button type="button" data-choice="season" value="classic">
+                Classique</button
+              ><button type="button" data-choice="season" value="auto">
+                Automatique</button
+              ><button type="button" data-choice="season" value="spring">
+                Printemps</button
+              ><button type="button" data-choice="season" value="summer">
+                Été</button
+              ><button type="button" data-choice="season" value="autumn">
+                Automne</button
+              ><button type="button" data-choice="season" value="winter">
+                Hiver
+              </button>
+            </fieldset>
+            <fieldset class="segments">
+              <legend>Hauteur</legend>
+              <button type="button" data-choice="height" value="85">85 %</button
+              ><button type="button" data-choice="height" value="100">
+                100 %</button
+              ><button type="button" data-choice="height" value="115">
+                115 %</button
+              ><button type="button" data-choice="height" value="130">
+                130 %
+              </button>
+            </fieldset>
+            <label class="toggle"
+              >Animations<input
+                type="checkbox"
+                role="switch"
+                name="motion"
+                data-on="auto"
+                data-off="still" /></label
+            ><label class="toggle"
+              >Étoiles<input
+                type="checkbox"
+                role="switch"
+                name="stars"
+                data-on="show"
+                data-off="hide" /></label
+            ><label class="toggle"
+              >Étoiles filantes<input
+                type="checkbox"
+                role="switch"
+                name="events"
+                data-on="yes"
+                data-off="no" /></label
+            ><label class="toggle"
+              >Phase de la lune<input
+                type="checkbox"
+                role="switch"
+                name="moon"
+                data-on="real"
+                data-off="full"
+            /></label>
+          </div>
+        </div>
+        <div id="appsPane" hidden>
+          <label class="toggle"
+            >Applications épinglées<input
+              type="checkbox"
+              role="switch"
+              name="showApps"
+              data-on="yes"
+              data-off="no"
+          /></label>
+          <div id="pinControls">
+            <fieldset class="segments">
+              <legend>Colonnes</legend>
+              <button type="button" data-choice="columns" value="4">4</button
+              ><button type="button" data-choice="columns" value="5">5</button
+              ><button type="button" data-choice="columns" value="6">6</button
+              ><button type="button" data-choice="columns" value="7">7</button
+              ><button type="button" data-choice="columns" value="8">8</button>
+            </fieldset>
+            <fieldset class="segments shapes">
+              <legend>Icônes</legend>
+              <button type="button" data-choice="shape" value="soft">
+                Arrondies</button
+              ><button type="button" data-choice="shape" value="circle">
+                Rondes</button
+              ><button type="button" data-choice="shape" value="square">
+                Carrées
+              </button>
+            </fieldset>
+            <fieldset class="segments">
+              <legend>Taille des icônes</legend>
+              <button type="button" data-choice="density" value="compact">
+                Petite</button
+              ><button type="button" data-choice="density" value="normal">
+                Normale</button
+              ><button type="button" data-choice="density" value="big">
+                Grande
+              </button>
+            </fieldset>
+            <label class="toggle"
+              >Noms des apps<input
+                type="checkbox"
+                role="switch"
+                name="labels"
+                data-on="yes"
+                data-off="no" /></label
+            ><label class="toggle"
+              >Une seule rangée<input
+                type="checkbox"
+                role="switch"
+                name="paging"
+                data-on="yes"
+                data-off="no"
+            /></label>
+          </div>
+          <button type="submit" id="configureApps">
+            <i data-lucide="layout-grid"></i>Enregistrer et ouvrir les apps
           </button>
-        </fieldset>
-        <div class="sun-hours">
-          <label
-            >Taille<select name="size">
-              <option value="small">Petite</option>
-              <option value="normal">Normale</option>
-              <option value="large">Grande</option>
-            </select></label
-          ><label
-            >Date<select name="date">
-              <option value="full">Complète</option>
-              <option value="short">Sans année</option>
-              <option value="none">Masquée</option>
-            </select></label
-          >
-        </div>
-        <div class="sun-hours">
-          <label
-            >Format<select name="format">
-              <option value="24">24 heures</option>
-              <option value="12">12 heures</option>
-            </select></label
-          ><label
-            >Secondes<select name="seconds">
-              <option value="no">Masquées</option>
-              <option value="yes">Visibles</option>
-            </select></label
-          >
-        </div>
-        <div class="sun-hours">
-          <label
-            >Saison<select name="season">
-              <option value="classic">Classique</option>
-              <option value="auto">Automatique</option>
-              <option value="spring">Printemps</option>
-              <option value="summer">Été</option>
-              <option value="autumn">Automne</option>
-              <option value="winter">Hiver</option>
-            </select></label
-          ><label
-            >Paysage<select name="height">
-              <option value="85">85 %</option>
-              <option value="100">100 %</option>
-              <option value="115">115 %</option>
-              <option value="130">130 %</option>
-            </select></label
-          >
-        </div>
-        <div class="sun-hours">
-          <label
-            >Lune<select name="moon">
-              <option value="full">Pleine</option>
-              <option value="real">Phase réelle</option>
-            </select></label
-          ><label
-            >Animations<select name="motion">
-              <option value="auto">Automatiques</option>
-              <option value="still">Désactivées</option>
-            </select></label
-          >
-        </div>
-        <div class="sun-hours">
-          <label
-            >Étoiles filantes<select name="events">
-              <option value="yes">Activées</option>
-              <option value="no">Désactivées</option>
-            </select></label
-          ><label
-            >Affichage<select name="layout">
-              <option value="all">Tout afficher</option>
-              <option value="search">Recherche</option>
-              <option value="minimal">Minimaliste</option>
-            </select></label
-          >
         </div>
         <div class="credits">
           <button type="button" id="resetStudio">Réinitialiser</button

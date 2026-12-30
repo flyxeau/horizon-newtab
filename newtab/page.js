@@ -1,4 +1,7 @@
-import { paint, tick, defaults as studioDefaults } from "./studio";
+import { library } from "./library";
+import { initTools } from "./tools";
+import { t, locale, translate } from "./locale";
+import { thumbnails, paint, tick, defaults as studioDefaults } from "./studio";
 import { style, store, drawProfile, customize } from "./themes";
 import * as meteo from "./weather";
 import {
@@ -11,6 +14,12 @@ import {
 } from "./solar";
 import {
   createIcons,
+  LayoutGrid,
+  Pin,
+  Folder,
+  Archive,
+  Compass,
+  NotebookPen,
   SlidersHorizontal,
   ArrowUpRight,
   Search,
@@ -41,6 +50,12 @@ import { landscape } from "./panorama";
 const icons = () =>
   createIcons({
     icons: {
+      LayoutGrid,
+      Pin,
+      Folder,
+      Archive,
+      Compass,
+      NotebookPen,
       SlidersHorizontal,
       ArrowUpRight,
       Search,
@@ -79,13 +94,14 @@ function icon(name) {
   el.dataset.lucide = name;
   return el;
 }
+translate(document);
 let stopLandscape;
 const browserTheme = matchMedia("(prefers-color-scheme: dark)");
 let draft, active;
 function theme() {
-  active = draft || style();
+  active = draft ? { ...draft } : style();
   drawProfile();
-  const mode = localStorage.tabAppearance || "auto";
+  const mode = active.appearance;
   const dark = mode === "auto" ? browserTheme.matches : mode === "dark";
   paint(active, dark);
   clock();
@@ -95,7 +111,7 @@ function theme() {
   $("#attribution").hidden = meteo.mode() !== "live";
   report.hidden = meteo.mode() === "off";
   report.textContent =
-    meteo.mode() === "live" ? meteo.label(w) : "Aperçu · " + meteo.label(w);
+    meteo.mode() === "live" ? meteo.label(w) : t("Aperçu · ") + meteo.label(w);
   let lastSymbol;
   stopLandscape = landscape($("canvas"), dark, w, (night) => {
     if (report.hidden) return;
@@ -117,13 +133,13 @@ function theme() {
   report.title =
     meteo.mode() === "live"
       ? meteo.place() + " · Open-Meteo"
-      : "Modifier la météo";
+      : t("Modifier la météo");
   document.body.classList.toggle("dark", dark);
+  if (active.scene === "hide") stopLandscape();
   $("#theme").replaceChildren(icon(dark ? "sun" : "moon"));
   $("#theme").title =
-    "Passer au thème " +
-    (dark ? "clair" : "sombre") +
-    (mode === "auto" ? " · Automatique" : "");
+    (dark ? t("Passer au thème clair") : t("Passer au thème sombre")) +
+    (mode === "auto" ? " · " + t("Automatique") : "");
   icons();
 }
 theme();
@@ -155,12 +171,13 @@ function modal(title, selector) {
   if (!dialog.open) dialog.showModal();
 }
 $("#close").onclick = () => dialog.close();
+initTools(modal);
 const defaults = [
   ["Gmail", "gmail", "https://mail.google.com/"],
   ["YouTube", "youtube", "https://www.youtube.com/"],
   ["Drive", "google-drive", "https://drive.google.com/"],
   ["GitHub", "github", "https://github.com/"],
-  ["Wikipédia", "wikipedia", "https://fr.wikipedia.org/"],
+  [t("Wikipédia"), "wikipedia", "https://" + locale + ".wikipedia.org/"],
   ["Spotify", "spotify", "https://open.spotify.com/"],
 ].map(([name, img, url]) => ({ name, img, url }));
 const samples = [
@@ -182,24 +199,30 @@ const samples = [
   ].map(([name, img]) => ({ name, img })),
 ];
 const logos = samples.map((a) => a.img);
-let apps = JSON.parse(localStorage.tabApps || "null") || defaults,
+let apps =
+    JSON.parse(localStorage.tabApps || "null") || structuredClone(defaults),
   editing = false;
+let page = 0;
 function save() {
   localStorage.tabApps = JSON.stringify(apps);
   render();
 }
+function appLogo(app) {
+  const logo = element("span", app.name[0].toUpperCase());
+  logo.className = "logo";
+  if (app.img) {
+    const img = new Image();
+    img.alt = "";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => (logo.textContent = app.name[0].toUpperCase());
+    img.src = logos.includes(app.img) ? "icons/" + app.img + ".svg" : app.img;
+    logo.replaceChildren(img);
+  }
+  return logo;
+}
 function render() {
   function cardFor(app, i) {
-    const logo = element("span", app.name[0].toUpperCase());
-    logo.className = "logo";
-    if (app.img) {
-      const img = new Image();
-      img.alt = "";
-      img.referrerPolicy = "no-referrer";
-      img.onerror = () => (logo.textContent = app.name[0].toUpperCase());
-      img.src = logos.includes(app.img) ? "icons/" + app.img + ".svg" : app.img;
-      logo.replaceChildren(img);
-    }
+    const logo = appLogo(app);
     const text = element(
       "span",
       element("strong", app.name),
@@ -208,6 +231,7 @@ function render() {
     text.className = "text";
     const card = element(editing ? "button" : "a", logo, text);
     card.className = "app";
+    card.title = app.name;
     if (editing) {
       card.append(icon("pencil"));
       card.onclick = () => editor(i);
@@ -221,12 +245,14 @@ function render() {
     list = [];
   let dragged;
   apps.forEach((app, i) => {
+    if (app.pinned === false) return;
     const card = cardFor(app, i);
     if (editing) {
       card.draggable = true;
+      card.setAttribute("aria-label", app.name);
       card.title = app.folder
-        ? "Dossier · " + app.folder
-        : "Glisser pour déplacer";
+        ? t("Dossier · ") + app.folder
+        : t("Glisser pour déplacer");
       card.ondragstart = (e) => {
         dragged = i;
         e.dataTransfer.setData("text/plain", app.name);
@@ -275,23 +301,71 @@ function render() {
     if (members.length <= 4)
       grid.append(card.querySelector(".logo").cloneNode(true));
   });
-  $("#apps").replaceChildren(
-    ...(list.length ? list : [element("p", "Ajoute ton premier raccourci.")]),
-  );
+  const paging = !editing && active.paging === "yes";
+  const columns =
+    innerWidth < 601 ? 3 : innerWidth < 740 ? 6 : Number(active.columns);
+  const pages = paging ? Math.ceil(list.length / columns) : 1;
+  page = Math.max(0, Math.min(page, pages - 1));
+  const controls = $("#pages");
+  controls.hidden = pages <= 1;
+  controls.replaceChildren();
+  if (pages > 1) {
+    for (const dir of [-1, 1]) {
+      const btn = element(
+        "button",
+        icon(dir < 0 ? "chevron-left" : "chevron-right"),
+      );
+      btn.title = t(dir < 0 ? "Reculer" : "Avancer");
+      btn.onclick = () => {
+        page = (page + dir + pages) % pages;
+        render();
+      };
+      controls.append(btn);
+      if (dir < 0) controls.append(element("span", page + 1 + " / " + pages));
+    }
+  }
+  const visible = paging
+    ? list.slice(page * columns, (page + 1) * columns)
+    : list;
+  $("#apps").replaceChildren(...visible);
+  if (!visible.length) {
+    const empty = element("button", icon("pin"), t("Choisir mes applications"));
+    empty.onclick = appLibrary.open;
+    empty.className = "chooseApps";
+    $("#apps").append(empty);
+  }
+  if (!list.length) editing = false;
+  $("#manage").hidden = !list.length;
   $("#manage").replaceChildren(
     icon(editing ? "check" : "pencil"),
-    editing ? "Terminer" : "Gérer",
+    editing ? t("Terminer") : t("Gérer"),
   );
   icons();
 }
-function editor(i) {
-  const a = apps[i] || { name: "", url: "", img: "" };
+const appLibrary = library({
+  read: () => apps,
+  save,
+  edit: editor,
+  samples,
+  logo: appLogo,
+  modal,
+  element,
+  icon,
+  icons,
+});
+$("#allApps").onclick = $("#library").onclick = appLibrary.open;
+window.addEventListener("resize", () => {
+  if (active.paging === "yes") render();
+});
+function editor(i, done = () => dialog.close(), sample = {}) {
+  const a = apps[i] || { name: "", url: "", img: "", ...sample };
   const known = logos.includes(a.img);
   modal(
-    apps[i] ? "Modifier le raccourci" : "Ajouter un raccourci",
+    apps[i] ? t("Modifier le raccourci") : t("Ajouter un raccourci"),
     "#editor-form",
   );
   const f = $("form");
+  f.pinned.checked = a.pinned !== false;
   f.label.value = a.name;
   f.folder.value = a.folder || "";
   for (const name of new Set(apps.map((a) => a.folder).filter(Boolean)))
@@ -318,19 +392,20 @@ function editor(i) {
     apps[i] = {
       name,
       folder: f.folder.value.trim(),
+      pinned: f.pinned.checked,
       url: new URL(f.url.value).href,
       img: f.logo.value || f.image.value,
     };
     $("#search").value = "";
     save();
-    dialog.close();
+    done();
   };
   if (!apps[i]) return;
   $("#delete").onclick = () => {
-    if (confirm("Supprimer le raccourci " + a.name + " ?")) {
+    if (confirm(t("Supprimer le raccourci ") + a.name + " ?")) {
       apps.splice(i, 1);
       save();
-      dialog.close();
+      done();
     }
   };
   for (let [id, j] of [
@@ -341,7 +416,7 @@ function editor(i) {
     $(id).onclick = () => {
       [apps[i], apps[j]] = [apps[j], apps[i]];
       save();
-      dialog.close();
+      done();
     };
   }
 }
@@ -386,7 +461,7 @@ function destination(q) {
     const bases = {
       yt: "https://www.youtube.com/results?search_query=",
       gh: "https://github.com/search?q=",
-      wiki: "https://fr.wikipedia.org/w/index.php?search=",
+      wiki: "https://" + locale + ".wikipedia.org/w/index.php?search=",
     };
     return bases[match[1].toLowerCase()] + encodeURIComponent(match[2]);
   }
@@ -410,7 +485,7 @@ function go() {
   if (url) return location.assign(url);
   const api = globalThis.browser?.search ?? globalThis.chrome?.search;
   if (!api) {
-    search.placeholder = "Recherche disponible dans l’extension";
+    search.placeholder = t("Recherche disponible dans l’extension");
     search.value = "";
     return;
   }
@@ -448,10 +523,58 @@ $("#studio").onclick = () => {
   modal("Studio", "#studio-template");
   const form = $("#studioForm");
   draft = style();
+  thumbnails(form);
+  const zones = form.elements.worldZone;
+  for (const zone of Intl.supportedValuesOf("timeZone"))
+    zones.add(new Option(zone.replaceAll("_", " "), zone));
+  const tabs = form.querySelectorAll("[data-panel]");
+  function openPanel(tab) {
+    for (const b of tabs) {
+      b.setAttribute("aria-pressed", b === tab);
+      document.getElementById(b.dataset.panel).hidden = b !== tab;
+    }
+  }
+  for (const tab of tabs) tab.onclick = () => openPanel(tab);
+  openPanel(tabs[0]);
+  form.elements.customColor.oninput = (e) => {
+    draft.accent = "custom";
+    draft.customColor = e.target.value;
+    preview();
+  };
   function preview() {
     document.body.classList.remove("quick-search");
-    for (const input of form.querySelectorAll("select"))
-      input.value = draft[input.name];
+    const analog = draft.dial === "analog";
+    for (const key of ["fontStyle", "faceStyle", "date"]) {
+      form
+        .querySelector('[data-choice="' + key + '"]')
+        .closest("fieldset").hidden =
+        key === "date"
+          ? draft.date === "none"
+          : key === "fontStyle"
+            ? analog
+            : !analog;
+    }
+    form.elements.format.closest("label").hidden = analog;
+    form.elements.events.closest("label").hidden = draft.motion === "still";
+    $("#landscapeControls").hidden = draft.scene === "hide";
+    $("#pinControls").hidden = !["all", "apps"].includes(draft.layout);
+    zones.hidden = draft.zone === "off";
+    zones.value = draft.zone;
+    form.elements.customColor.value = draft.customColor;
+    for (const toggle of form.querySelectorAll("[data-off]"))
+      toggle.checked = draft[toggle.name] !== toggle.dataset.off;
+    form.elements.showApps.checked = ["all", "apps"].includes(draft.layout);
+    form.elements.showSearch.checked = ["all", "search"].includes(draft.layout);
+    for (const button of form.querySelectorAll("[data-choice]")) {
+      button.setAttribute(
+        "aria-pressed",
+        draft[button.dataset.choice] === button.value,
+      );
+      button.onclick = () => {
+        draft[button.dataset.choice] = button.value;
+        preview();
+      };
+    }
     for (const b of form.querySelectorAll(
       "[data-preset],[data-accent],[data-dial]",
     )) {
@@ -467,16 +590,33 @@ $("#studio").onclick = () => {
         preview();
       };
     }
+    const redraw =
+      active.paging !== draft.paging || active.columns !== draft.columns;
     theme();
+    if (redraw) render();
   }
   form.onchange = (e) => {
-    draft[e.target.name] = e.target.value;
+    if (e.target.name === "customColor") draft.accent = "custom";
+    const input = e.target;
+    if (["showSearch", "showApps"].includes(input.name)) {
+      const a = form.elements.showApps.checked,
+        b = form.elements.showSearch.checked;
+      draft.layout = a ? (b ? "all" : "apps") : b ? "search" : "minimal";
+    } else if (input === zones) draft.zone = input.value;
+    else if (input.type === "checkbox")
+      draft[input.name] = input.checked ? input.dataset.on : input.dataset.off;
+    else draft[input.name] = input.value;
     preview();
   };
+
+  let openApps = false;
+
   $("#resetStudio").onclick = () => {
     draft = {
       ...draft,
       ...studioDefaults,
+      appearance: "auto",
+      shape: "soft",
       palette: "original",
       motion: "auto",
       seconds: "no",
@@ -487,6 +627,7 @@ $("#studio").onclick = () => {
     e.preventDefault();
     try {
       store({ style: draft });
+      openApps = e.submitter?.id === "configureApps";
       dialog.close();
     } catch (err) {
       form.querySelector("[role=status]").textContent = err.message;
@@ -497,13 +638,15 @@ $("#studio").onclick = () => {
     () => {
       draft = undefined;
       theme();
+      render();
+      if (openApps) appLibrary.open();
     },
     { once: true },
   );
   preview();
 };
 $("#personal").onclick = () => {
-  modal("Personnaliser", "#customize-form");
+  modal(t("Personnaliser"), "#customize-form");
   customize({
     apps,
     logos,
@@ -518,22 +661,24 @@ $("#personal").onclick = () => {
       }
       $("#seconds").hidden = data.style.seconds !== "yes";
       theme();
+      render();
     },
   });
 };
 $("#settings").onclick = () => {
-  modal("Réglages", "#settings-form");
+  modal(t("Réglages"), "#settings-form");
   const f = $("form");
 
   for (const [field, min, max] of [
     [f.rise, 3, 10],
     [f.set, 15, 23],
   ])
-    for (let i = min; i <= max; i++) field.add(new Option(i + " h", i));
+    for (let i = min; i <= max; i++)
+      field.add(new Option(String(i).padStart(2, "0") + ":00", i));
   for (const [value, name] of Object.entries(meteo.modes))
     f.weather.add(
       new Option(
-        ["live", "off"].includes(value) ? name : "Aperçu · " + name,
+        ["live", "off"].includes(value) ? name : t("Aperçu · ") + name,
         value,
       ),
     );
@@ -549,16 +694,18 @@ $("#settings").onclick = () => {
       link.rel = "noreferrer";
       $("#weatherInfo").replaceChildren(
         meteo.place(f.solar.value) +
-          " · Coordonnées arrondies à 0,1° envoyées à ",
+          t(" · Coordonnées arrondies à 0,1° envoyées à "),
         link,
-        " toutes les 15 min quand la page est visible.",
+        t(" toutes les 15 min quand la page est visible."),
       );
     } else
-      $("#weatherInfo").textContent = "Simulation locale, sans requête météo.";
+      $("#weatherInfo").textContent = t(
+        "Simulation locale, sans requête météo.",
+      );
   }
   f.weather.onchange = showWeather;
   for (const [id, city] of Object.entries(cities))
-    f.solar.add(new Option(city.name + " · selon la saison", id));
+    f.solar.add(new Option(city.name + t(" · selon la saison"), id));
   f.solar.value = solarMode();
   function showSolar() {
     showWeather();
@@ -567,17 +714,18 @@ $("#settings").onclick = () => {
     $("#solarInfo").hidden = mode === "manual";
     const status =
       mode === "auto" && !localStorage.tabLocation
-        ? "Autorise la localisation en enregistrant."
+        ? t("Autorise la localisation en enregistrant.")
         : summary(mode);
     $("#solarInfo").textContent =
       status +
       (mode === "auto"
-        ? (localStorage.solarRetry ? " · Dernière position connue." : "") +
-          " Position arrondie au dixième de degré."
+        ? (localStorage.solarRetry ? t(" · Dernière position connue.") : "") +
+          t(" Position arrondie au dixième de degré.")
         : "");
   }
   f.solar.onchange = showSolar;
   showSolar();
+  f.language.value = localStorage.horizonLanguage || "auto";
   f.appearance.value = localStorage.tabAppearance || "auto";
   f.rise.value = localStorage.tabRise || "7";
   f.set.value = localStorage.tabSet || "19";
@@ -587,8 +735,9 @@ $("#settings").onclick = () => {
     const mode = f.solar.value;
     const selected = f.weather.value;
     if (selected === "live" && !(await meteo.authorize())) {
-      $("#weatherInfo").textContent =
-        "Transmission non autorisée. Autorise le partage de la localisation ou choisis un aperçu.";
+      $("#weatherInfo").textContent = t(
+        "Transmission non autorisée. Autorise le partage de la localisation ou choisis un aperçu.",
+      );
       return;
     }
     if (!dialog.open || !f.isConnected) return;
@@ -596,13 +745,14 @@ $("#settings").onclick = () => {
     if (mode === "auto") {
       const info = $("#solarInfo"),
         submit = f.querySelector(".primary");
-      info.textContent = "Recherche de ta position…";
+      info.textContent = t("Recherche de ta position…");
       submit.disabled = f.solar.disabled = true;
       try {
         position = await locate(true);
       } catch {
-        info.textContent =
-          "Position indisponible. Autorise la localisation ou choisis une ville ou les horaires manuels. Les réglages précédents sont conservés.";
+        info.textContent = t(
+          "Position indisponible. Autorise la localisation ou choisis une ville ou les horaires manuels. Les réglages précédents sont conservés.",
+        );
         return;
       } finally {
         submit.disabled = f.solar.disabled = false;
@@ -612,6 +762,8 @@ $("#settings").onclick = () => {
     setMode(mode, position);
     meteo.setWeather(selected);
 
+    const changeLanguage =
+      f.language.value !== (localStorage.horizonLanguage || "auto");
     localStorage.tabRise = f.rise.value;
     localStorage.tabSet = f.set.value;
     localStorage.tabAppearance = f.appearance.value;
@@ -619,14 +771,20 @@ $("#settings").onclick = () => {
     theme();
     meteo.updateWeather(theme);
     $("#seconds").hidden = f.seconds.value !== "yes";
+    if (changeLanguage) {
+      localStorage.horizonLanguage = f.language.value;
+      location.reload();
+    }
     dialog.close();
   };
 };
 $("#seconds").hidden = localStorage.tabSeconds !== "yes";
 window.onstorage = (e) => {
+  if (e.key === "horizonLanguage" && !dialog.open) location.reload();
   if (e.key === "tabApps") {
-    apps = JSON.parse(e.newValue) || defaults;
+    apps = JSON.parse(e.newValue) || structuredClone(defaults);
     render();
+    appLibrary.draw();
   }
   if (
     [
@@ -653,6 +811,7 @@ window.onstorage = (e) => {
   )
     theme();
   if (e.key === "tabSeconds") theme();
+  if (e.key === "tabStudio") render();
 };
 render();
 

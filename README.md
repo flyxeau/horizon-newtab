@@ -72,9 +72,19 @@ Télécharge l’archive de ton navigateur dans [Releases](https://github.com/fl
 
 ### Studio 1.6
 
+**Réglages → Langue** permet de suivre le navigateur ou de choisir le français, l’anglais, l’espagnol ou l’allemand. Ce choix reste sur l’appareil.
+
+**Horloge** propose quatre styles, un cadran à index ou à chiffres, un mode épuré et une horloge secondaire. Le fuseau secondaire ne change ni les heures solaires ni la météo.
+
+**Apparence** permet de choisir une couleur d’accent et de masquer le profil, les notes ou la recherche. **Apps** permet d’activer les épingles, de modifier la taille et la forme des icônes et de choisir de quatre à huit colonnes sur grand écran. **Paysage** permet de masquer les étoiles ou de passer à un fond uni.
+
+**Notes et minuteur** garde le texte et le décompte sur cet appareil entre deux onglets. Le minuteur affiche la fin de la session sur la page, sans alarme système.
+
 Choisis Alpin, Forêt, Lilas ou Argile. La saison **Classique** conserve les couleurs de la 1.5. Le mode **Automatique** suit les saisons météorologiques par mois et utilise l’hémisphère du lieu choisi, par défaut celui de Paris. Les effets de saison sont décoratifs. La météo reste indépendante.
 
 Choisis une horloge, une couleur d’accent et un affichage dans **Studio**. Ferme avec Échap pour annuler l’aperçu ou enregistre pour retrouver le résultat dans les prochains onglets. En mode minimaliste, la touche `/` révèle la recherche.
+
+Le bouton **Applications** ouvre la bibliothèque. Épingle les apps que tu veux retrouver sur ta page d’accueil. Une app désépinglée reste disponible dans la bibliothèque et les suggestions. **Découvrir** propose des modèles à compléter avec tes adresses. L’option **Une seule rangée** répartit les épingles sur plusieurs pages.
 
 Dans **Gérer**, déplace les raccourcis par glisser-déposer ou avec les flèches de leur fiche. Attribue le même nom de dossier à plusieurs raccourcis pour les regrouper. Efface le nom du dossier pour en sortir un raccourci.
 

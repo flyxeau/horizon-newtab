@@ -1,3 +1,4 @@
+import { t, locale } from "./locale";
 import { getTimes, getPosition } from "suncalc";
 const hour = 3600000;
 export const cities = {
@@ -88,16 +89,16 @@ export function summary(mode) {
   } = events(now, mode);
   const format = (d) =>
     d
-      ? d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+      ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })
       : "—";
   const place =
-    mode === "auto" && saved() ? "Ma position" : coordinates(mode).name;
+    mode === "auto" && saved() ? t("Ma position") : coordinates(mode).name;
   const times =
     sunrise || sunset
-      ? "Lever " + format(sunrise) + " · Coucher " + format(sunset)
+      ? t("Lever ") + format(sunrise) + t(" · Coucher ") + format(sunset)
       : getPosition(now, lat, lon).altitude > -0.3
-        ? "Jour polaire"
-        : "Nuit polaire";
+        ? t("Jour polaire")
+        : t("Nuit polaire");
   return place + " · " + times;
 }
 const ext = globalThis.chrome?.permissions;

@@ -1,3 +1,4 @@
+import { t } from "./locale";
 import { options, defaults, stored } from "./studio";
 const $ = (selector) => document.querySelector(selector);
 const blank = { name: "", link: "", avatar: "", dashboard: "" };
@@ -24,10 +25,10 @@ const choices = {
   motion: ["auto", "still"],
 };
 const names = {
-  original: "Alpin",
-  forest: "Forêt",
-  lilac: "Lilas",
-  clay: "Argile",
+  original: t("Alpin"),
+  forest: t("Forêt"),
+  lilac: t("Lilas"),
+  clay: t("Argile"),
 };
 export function drawProfile() {
   const p = profile(),
@@ -50,7 +51,7 @@ export function drawProfile() {
   document.body.dataset.shape = s.shape;
 }
 function check(valid) {
-  if (!valid) throw Error("Fichier Horizon invalide ou incompatible.");
+  if (!valid) throw Error(t("Fichier Horizon invalide ou incompatible."));
 }
 function url(value, optional = false) {
   if (optional && value === "") return "";
@@ -66,7 +67,11 @@ async function inspect(data, logos) {
   const out = { style: {} };
   for (const [k, allowed] of Object.entries(choices)) {
     const value = data.style[k] ?? defaults[k];
-    check(allowed.includes(value));
+    check(
+      k === "customColor"
+        ? typeof value === "string" && /^#[a-f0-9]{6}$/i.test(value)
+        : allowed.includes(value),
+    );
     out.style[k] = value;
   }
   if (data.profile) {
@@ -95,17 +100,20 @@ async function inspect(data, logos) {
   if (data.apps !== undefined) {
     check(Array.isArray(data.apps) && data.apps.length <= 500);
 
-    out.apps = data.apps.map(({ name, url: href, img, folder = "" }) => {
-      check(typeof folder === "string" && folder.length <= 40);
-      check(
-        typeof name === "string" &&
-          name.trim() &&
-          name.length <= 60 &&
-          typeof img === "string",
-      );
-      if (img && !logos.includes(img)) check(url(img).startsWith("https:"));
-      return { name, url: url(href), img, folder: folder.trim() };
-    });
+    out.apps = data.apps.map(
+      ({ name, url: href, img, folder = "", pinned = true }) => {
+        check(typeof pinned === "boolean");
+        check(typeof folder === "string" && folder.length <= 40);
+        check(
+          typeof name === "string" &&
+            name.trim() &&
+            name.length <= 60 &&
+            typeof img === "string",
+        );
+        if (img && !logos.includes(img)) check(url(img).startsWith("https:"));
+        return { name, url: url(href), img, folder: folder.trim(), pinned };
+      },
+    );
   }
   return out;
 }
@@ -138,7 +146,7 @@ export function store(data) {
     for (const [key, val] of [...old].reverse())
       if (val === null) localStorage.removeItem(key);
       else localStorage.setItem(key, val);
-    throw Error("Stockage insuffisant. Essaie une image plus petite.");
+    throw Error(t("Stockage insuffisant. Essaie une image plus petite."));
   }
 }
 async function portrait(file) {
@@ -219,8 +227,9 @@ export function customize({ apps, logos, apply }) {
       picture(await portrait(file));
       msg.textContent = "";
     } catch {
-      msg.textContent =
-        "Image illisible. Choisis un PNG, JPEG ou WebP de moins de 10 Mo.";
+      msg.textContent = t(
+        "Image illisible. Choisis un PNG, JPEG ou WebP de moins de 10 Mo.",
+      );
     } finally {
       save.disabled = false;
       e.target.value = "";
@@ -255,7 +264,7 @@ export function customize({ apps, logos, apply }) {
         },
       });
     } catch {
-      msg.textContent = "Utilise des liens HTTP ou HTTPS sans identifiants.";
+      msg.textContent = t("Utilise des liens HTTP ou HTTPS sans identifiants.");
     }
   };
   form.withApps.onchange = form.withProfile.onchange = () =>
@@ -279,11 +288,13 @@ export function customize({ apps, logos, apply }) {
       a.download = "Horizon-" + names[data.style.palette] + ".json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      msg.textContent =
-        "Fichier prêt. Seules les options cochées accompagnent le style.";
+      msg.textContent = t(
+        "Fichier prêt. Seules les options cochées accompagnent le style.",
+      );
     } catch {
-      msg.textContent =
-        "Export impossible. Vérifie la taille des images et les adresses de tes raccourcis.";
+      msg.textContent = t(
+        "Export impossible. Vérifie la taille des images et les adresses de tes raccourcis.",
+      );
     }
   };
   $("#pickTheme").onclick = () => $("#themeFile").click();
@@ -295,22 +306,23 @@ export function customize({ apps, logos, apply }) {
     try {
       check(file.size < 3000000);
       const data = await inspect(JSON.parse(await file.text()), logos);
-      const parts = ["Palette " + names[data.style.palette]];
+      const parts = [t("Palette ") + names[data.style.palette]];
       if (data.profile)
-        parts.push("Profil et liens de " + (data.profile.name || "Horizon"));
+        parts.push(t("Profil et liens de ") + (data.profile.name || "Horizon"));
       if (data.apps) {
-        parts.push(data.apps.length + " raccourcis");
+        parts.push(data.apps.length + t(" raccourcis"));
         if (data.apps.some((a) => a.img && !logos.includes(a.img)))
-          parts.push("Images distantes chargées à l’ouverture");
+          parts.push(t("Images distantes chargées à l’ouverture"));
       }
       $("#contents").textContent =
         parts.join(" · ") +
-        ". Ces éléments remplaceront les réglages correspondants.";
+        t(". Ces éléments remplaceront les réglages correspondants.");
       $("#applyTheme").onclick = () => commit(data);
       review.hidden = false;
     } catch {
-      msg.textContent =
-        "Thème invalide ou incompatible. Aucun changement appliqué.";
+      msg.textContent = t(
+        "Thème invalide ou incompatible. Aucun changement appliqué.",
+      );
     } finally {
       e.target.value = "";
     }

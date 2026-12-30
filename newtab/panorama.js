@@ -41,7 +41,10 @@ function scene(canvas, dark, now, weather, onLight) {
   const body = document.body;
   body.style.setProperty("--sky", sky);
   body.style.setProperty("--night-fade", night * 0.62);
-  body.style.setProperty("--stars", night * effects.visibility ** 2);
+  body.style.setProperty(
+    "--stars",
+    body.dataset.stars === "hide" ? 0 : night * effects.visibility ** 2,
+  );
   if (dark && night && !body.style.getPropertyValue("--constellations"))
     body.style.setProperty("--constellations", starTile());
   onLight(night > 0.5);
@@ -129,7 +132,7 @@ function scene(canvas, dark, now, weather, onLight) {
     c.clearRect(0, 0, canvas.width, canvas.height);
     c.fillStyle = gradient;
     c.fillRect(0, 0, 500, 104);
-    if (night)
+    if (night && body.dataset.stars !== "hide")
       stars.forEach(([x, y], i) => {
         if ((x - moon.x) ** 2 + (y - moon.y) ** 2 < 14 ** 2) return;
         c.globalAlpha =

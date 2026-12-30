@@ -1,20 +1,21 @@
+import { t } from "./locale";
 import { solarMode, coordinates } from "./solar";
 const delay = 15 * 60 * 1000;
 const consent = { data_collection: ["locationInfo"] };
 const ff =
   location.protocol === "moz-extension:" && globalThis.browser?.permissions;
 export const modes = {
-  off: "Désactivée",
-  live: "Météo locale en direct",
-  cloud: "Nuages",
-  rain: "Pluie",
-  snow: "Neige",
-  fog: "Brouillard",
-  storm: "Orage",
+  off: t("Désactivée"),
+  live: t("Météo locale en direct"),
+  cloud: t("Nuages"),
+  rain: t("Pluie"),
+  snow: t("Neige"),
+  fog: t("Brouillard"),
+  storm: t("Orage"),
 };
 export const mode = () => localStorage.weatherMode || "off";
 export function place(solar = solarMode()) {
-  return solar === "auto" ? "Ma position" : coordinates(solar).name;
+  return solar === "auto" ? t("Ma position") : coordinates(solar).name;
 }
 export async function authorize() {
   if (!ff) return true;
@@ -79,7 +80,7 @@ export function weather(value = mode()) {
       return { ...record.data, stale: !!record.error };
     return {
       kind: "off",
-      label: record?.error ? "Météo indisponible" : "Météo…",
+      label: record?.error ? t("Météo indisponible") : t("Météo…"),
     };
   }
   return { kind: value, cover: 0.8, wind: 1, amount: 0.7 };
@@ -88,8 +89,8 @@ export function label(w) {
   return (
     w.label ||
     (w.temp !== undefined ? w.temp + " °C · " : "") +
-      (modes[w.kind] || "Ciel dégagé") +
-      (w.stale ? " · En cache" : "")
+      (modes[w.kind] || t("Ciel dégagé")) +
+      (w.stale ? t(" · En cache") : "")
   );
 }
 let running = false;

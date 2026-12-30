@@ -17,6 +17,28 @@ try {
   await p.goto("chrome://newtab/");
   await p.waitForSelector(".app");
   assert.equal(await p.locator(".app").count(), 6);
+  await p.click("#tools");
+  await p.fill("#notes", "Local only");
+  await p.click("#startTimer");
+  await p.reload();
+  await p.waitForSelector("#countdown");
+  await p.click("#tools");
+  assert.equal(await p.inputValue("#notes"), "Local only");
+  await p.click("#resetTimer");
+  await p.click("#close");
+  for (const [lang, title] of [
+    ["es", "Ajustes"],
+    ["de", "Einstellungen"],
+    ["en", "Settings"],
+    ["fr", "Réglages"],
+  ]) {
+    await p.click("#settings");
+    await p.selectOption("[name=language]", lang);
+    await p.click("#preferences .primary");
+    await p.waitForSelector(
+      "html[lang=" + lang + "] #settings[title='" + title + "']",
+    );
+  }
   await p.click("#settings");
   assert.equal(
     await p.locator(".credits a").getAttribute("href"),
@@ -41,14 +63,44 @@ try {
   await p.click("#close");
   await p.click("#studio");
   await p.click('[data-dial="analog"]');
-  await p.selectOption("[name=season]", "winter");
+  await p.click('[data-panel="scenePane"]');
+  await p.click('[data-choice=season][value="winter"]');
   assert.ok(await p.isVisible("#face"));
+  await p.click('[data-panel="clockPane"]');
+  await p.click('[data-choice=faceStyle][value="numbers"]');
+  await p.click("[name=zone]");
+  assert.ok(await p.isHidden("#second"));
+  await p.click("[name=seconds]");
+  assert.ok(await p.isVisible("#second"));
+  assert.ok(await p.isVisible("#world"));
+  assert.equal(await p.locator("#numbers text").count(), 12);
+  for (const size of ["small", "normal", "large"]) {
+    await p.click('[data-choice=size][value="' + size + '"]');
+    assert.ok(
+      await p.evaluate(() => {
+        const svg = document.querySelector("#face");
+        const { x, y, width, height } = svg.getBoundingClientRect();
+        return ["hour", "minute", "second"].every((id) => {
+          const pt = new DOMPoint(0, 0).matrixTransform(
+            document.getElementById(id).getScreenCTM(),
+          );
+          return Math.hypot(pt.x - x - width / 2, pt.y - y - height / 2) < 0.05;
+        });
+      }),
+    );
+  }
+  await p.click('[data-panel="lookPane"]');
+  await p.fill("[name=customColor]", "#ff0077");
+  await p.click("[data-panel=appsPane]");
+  await p.click('[data-choice=columns][value="4"]');
+  assert.equal(await p.getAttribute("body", "data-accent"), "custom");
   await p.keyboard.press("Escape");
   await p.waitForSelector("body[data-dial=mono]");
   await p.click("#studio");
   await p.click('[data-dial="split"]');
-  await p.selectOption("[name=season]", "auto");
-  await p.selectOption("[name=moon]", "real");
+  await p.click('[data-panel="scenePane"]');
+  await p.click('[data-choice=season][value="auto"]');
+  await p.click("[name=moon]");
   await p.click("#studioForm .primary");
   await p.reload();
   await p.waitForSelector("#split");
@@ -77,6 +129,37 @@ try {
   assert.equal(await p.getAttribute("body", "data-dial"), "mono");
   assert.equal(await p.getAttribute("body", "data-season"), "classic");
   assert.equal(await p.getAttribute("body", "data-palette"), "clay");
+  await p.click("#studio");
+  await p.click("[data-panel=lookPane]");
+  await p.click("[name=showSearch]");
+  assert.ok(await p.isHidden(".bar"));
+  await p.click("[name=showSearch]");
+  await p.click("[data-panel=appsPane]");
+  await p.click("[name=showApps]");
+  assert.ok(await p.isHidden("#pinControls"));
+  assert.ok(await p.isHidden("#apps"));
+  await p.click("[name=showApps]");
+  await p.click("#configureApps");
+  await p.waitForSelector("#libraryPage");
+  await p.fill("#filterApps", "GitHub");
+  assert.equal(await p.locator("#appCollection article").count(), 1);
+  await p.click("button.pin");
+  await p.click("#close");
+  assert.equal(await p.locator("#apps .app").count(), 5);
+  await p.reload();
+  await p.click("#allApps");
+  await p.locator("#appNav button").nth(2).click();
+  assert.equal(await p.locator("#appCollection article").count(), 1);
+  await p.click("button.pin");
+  await p.locator("#appNav button").nth(3).click();
+  await p.fill("#filterApps", "Grafana");
+  await p.click(".appLaunch");
+  assert.equal(await p.inputValue("[name=label]"), "Grafana");
+  await p.fill("[name=url]", "https://example.org/");
+  await p.click("dialog .primary");
+  await p.click("#close");
+  await p.click("#pages button:last-child");
+  assert.equal(await p.textContent("#apps strong"), "Grafana");
   await p.click("#manage");
   await p.locator("#apps .app").first().dragTo(p.locator("#apps .app").nth(1));
   assert.equal(await p.textContent("#apps .app:first-child strong"), "YouTube");
