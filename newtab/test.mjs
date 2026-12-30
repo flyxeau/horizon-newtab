@@ -18,8 +18,20 @@ try {
   await p.waitForSelector(".app");
   assert.equal(await p.locator(".app").count(), 6);
   assert.equal(await p.locator("header #tools").count(), 0);
+  await p.evaluate(() => (localStorage.horizonNote = "Ancienne note"));
   await p.keyboard.press("n");
+  assert.equal(await p.inputValue("#notes"), "Ancienne note");
+  await p.fill("#noteTitle", "Idées");
   await p.fill("#notes", "Local only / pn");
+  await p.click("#pinNote");
+  await p.click("#newNote");
+  await p.fill("#notes", "Deuxième note");
+  const entries = p.locator("#noteList button");
+  assert.equal(await entries.count(), 2);
+  assert.equal(await entries.first().locator("strong").textContent(), "Idées");
+  await p.fill("#noteFilter", "idees");
+  assert.equal(await entries.count(), 1);
+  await entries.first().click();
   await p.keyboard.press("Escape");
   await p.click("#tools");
   await p.click("#startTimer");
@@ -33,6 +45,13 @@ try {
   );
   await p.click("#startTimer");
   await p.click("#noteTab");
+  assert.equal(await p.inputValue("#notes"), "Local only / pn");
+  assert.equal(await entries.count(), 2);
+  await entries.last().click();
+  assert.equal(await p.inputValue("#notes"), "Deuxième note");
+  p.once("dialog", (d) => d.accept());
+  await p.click("#deleteNote");
+  assert.equal(await entries.count(), 1);
   assert.equal(await p.inputValue("#notes"), "Local only / pn");
   await p.click("#noteTimer");
   for (let round = 1; round <= 4; round++) {

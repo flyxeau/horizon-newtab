@@ -1,3 +1,4 @@
+import { initNotes } from "./notes";
 import { t } from "./locale";
 const $ = (q) => document.querySelector(q);
 const digits = (n) => String(n).padStart(2, "0");
@@ -78,11 +79,11 @@ function save(state) {
 export function initTools() {
   const bench = $("#workbench"),
     notes = $("#notes"),
-    status = $("#noteStatus"),
-    load = $("#replaceNote");
+    openNotes = initNotes();
   function show(note = false) {
     if (document.body.dataset.showTools === "no") return;
     bench.hidden = false;
+    if (note) openNotes();
     $("#notePane").hidden = !note;
     $("#timerPane").hidden = note;
     $("#timerTab").setAttribute("aria-pressed", !note);
@@ -158,31 +159,10 @@ export function initTools() {
     }
   };
   $("#resetTimer").onclick = () => save(null);
-  load.onclick = () => {
-    notes.value = localStorage.horizonNote || "";
-    load.hidden = true;
-    status.textContent = t("Enregistré sur cet appareil");
-  };
-  load.onclick();
-  notes.oninput = () => {
-    try {
-      localStorage.horizonNote = notes.value;
-      load.hidden = true;
-      status.textContent = t("Enregistré sur cet appareil");
-    } catch {
-      status.textContent = t("Stockage insuffisant.");
-    }
-  };
   window.addEventListener("storage", (e) => {
     if (e.key === "horizonTimer") update();
     if (e.key === "tabStudio" && document.body.dataset.showTools === "no")
       bench.hidden = true;
-    if (e.key === "horizonNote") {
-      if (document.activeElement === notes) {
-        load.hidden = false;
-        status.textContent = t("Note modifiée dans un autre onglet");
-      } else load.onclick();
-    }
   });
   update();
   setInterval(() => {

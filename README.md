@@ -78,7 +78,7 @@ Télécharge l’archive de ton navigateur dans [Releases](https://github.com/fl
 
 **Apparence** permet de choisir une couleur d’accent et de masquer le profil, les notes ou la recherche. **Apps** permet d’activer les épingles, de modifier la taille et la forme des icônes et de choisir de quatre à huit colonnes sur grand écran. **Paysage** permet de masquer les étoiles ou de passer à un fond uni.
 
-**Pomodoro et notes** s’ouvre en cliquant sur l’horloge. Quand la page a le focus, utilise `P` pour le minuteur, `N` pour les notes et `Échap` pour revenir à l’accueil. Les notes et le cycle restent sur cet appareil entre deux onglets.
+**Pomodoro et notes** s’ouvre en cliquant sur l’horloge. Quand la page a le focus, utilise `P` pour le minuteur, `N` pour les notes et `Échap` pour revenir à l’accueil. Le bouton **+** ouvre une nouvelle note. La recherche couvre les titres et le texte. Épingle tes notes favorites pour les garder en haut de la liste. Horizon enregistre automatiquement chaque note sur cet appareil et reprend ton ancienne note à la première ouverture.
 
 Chaque session de 25 minutes démarre une pause automatique de 5 minutes, ou 15 minutes après la quatrième session. La prochaine session attend ton signal. Le décompte se base sur l’heure de fin, même quand les onglets sont fermés. Il n’y a pas d’alarme système. Tu peux masquer cet espace dans **Studio → Apparence**.
 

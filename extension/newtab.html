@@ -117,17 +117,54 @@
           </p>
         </div>
         <div id="notePane" hidden>
-          <textarea
-            id="notes"
-            rows="8"
-            maxlength="16000"
-            aria-label="Bloc-notes"
-            placeholder="Une idée à garder…"
-          ></textarea>
-          <div class="noteFooter">
-            <small id="noteStatus" role="status"></small
-            ><button hidden id="replaceNote">Charger la dernière note</button
-            ><button id="noteTimer" hidden></button>
+          <div class="notebook">
+            <div class="noteSidebar">
+              <div class="noteSearch">
+                <label
+                  ><i data-lucide="search"></i
+                  ><input
+                    id="noteFilter"
+                    type="search"
+                    aria-label="Rechercher une note"
+                    placeholder="Rechercher…" /></label
+                ><button
+                  id="newNote"
+                  title="Nouvelle note"
+                  aria-label="Nouvelle note"
+                >
+                  <i data-lucide="plus"></i>
+                </button>
+              </div>
+              <div id="noteList"></div>
+            </div>
+            <div class="noteEditor">
+              <div class="noteTop">
+                <input
+                  id="noteTitle"
+                  maxlength="100"
+                  placeholder="Sans titre"
+                  aria-label="Titre de la note"
+                /><button id="pinNote"><i data-lucide="pin"></i></button
+                ><button
+                  id="deleteNote"
+                  title="Supprimer"
+                  aria-label="Supprimer"
+                >
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+              <textarea
+                id="notes"
+                rows="7"
+                maxlength="16000"
+                aria-label="Bloc-notes"
+                placeholder="Une idée à garder…"
+              ></textarea>
+              <div class="noteFooter">
+                <small id="noteStatus" role="status"></small
+                ><button id="noteTimer" hidden></button>
+              </div>
+            </div>
           </div>
         </div>
         <button id="returnHome">

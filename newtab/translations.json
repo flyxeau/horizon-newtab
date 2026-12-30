@@ -511,5 +511,33 @@
   ],
   "En pause": ["Paused", "En pausa", "Pausiert"],
   "À toi de jouer": ["Ready", "Todo listo", "Bereit"],
-  "Pause terminée": ["Break complete", "Descanso terminado", "Pause beendet"]
+  "Pause terminée": ["Break complete", "Descanso terminado", "Pause beendet"],
+  "Sans titre": ["Untitled", "Sin título", "Ohne Titel"],
+  "Note vide": ["Empty note", "Nota vacía", "Leere Notiz"],
+  "Aucune note": ["No notes", "Sin notas", "Keine Notizen"],
+  "Épingler la note": ["Pin note", "Fijar nota", "Notiz anheften"],
+  "Enregistrement automatique": [
+    "Autosave",
+    "Guardado automático",
+    "Automatisches Speichern"
+  ],
+  "Nouvelle note": ["New note", "Nueva nota", "Neue Notiz"],
+  "Rechercher une note": ["Search notes", "Buscar notas", "Notizen suchen"],
+  "Rechercher…": ["Search…", "Buscar…", "Suchen…"],
+  "Titre de la note": ["Note title", "Título de la nota", "Notiztitel"],
+  "Supprimer cette note ?": [
+    "Delete this note?",
+    "¿Eliminar esta nota?",
+    "Diese Notiz löschen?"
+  ],
+  "Stockage insuffisant. Copie ton texte avant de fermer.": [
+    "Storage full. Copy your text before closing.",
+    "Sin espacio. Copia el texto antes de cerrar.",
+    "Speicher voll. Text vor dem Schließen kopieren."
+  ],
+  "Copie enregistrée après modification dans un autre onglet": [
+    "Saved a copy after an edit in another tab",
+    "Copia guardada tras un cambio en otra pestaña",
+    "Nach Änderung in anderem Tab als Kopie gespeichert"
+  ]
 }

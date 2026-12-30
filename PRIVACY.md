@@ -4,7 +4,7 @@ Horizon est une extension de nouvel onglet créée par Axel Drelon. Son fonction
 
 ## Sur l’appareil
 
-La langue, les notes, le minuteur, les réglages, le profil, l’avatar, les raccourcis et les préférences d’affichage restent dans le stockage local du navigateur. Les suggestions de recherche sont calculées à partir des noms de raccourcis. Horizon ne consulte pas l’historique de navigation et ne conserve pas les recherches.
+La langue, les notes, le minuteur, les réglages, le profil, l’avatar, les raccourcis et les préférences d’affichage restent dans le stockage local du navigateur. Chaque note peut être supprimée depuis le carnet. La recherche dans les notes fonctionne localement. Les suggestions de recherche sont calculées à partir des noms de raccourcis. Horizon ne consulte pas l’historique de navigation et ne conserve pas les recherches.
 
 L’import et l’export des thèmes s’effectuent localement. Un fichier JSON peut contenir le profil et les adresses des raccourcis si tu coches ces options. Les notes, le minuteur, la langue, les données de géolocalisation et le cache météo ne font pas partie des exports. Les fichiers exportés restent sous ton contrôle.
 

@@ -25,6 +25,7 @@ for (const name of [
   "themes.js",
   "studio.js",
   "tools.js",
+  "notes.js",
   "library.js",
   "locale.js",
   "translations.json",
