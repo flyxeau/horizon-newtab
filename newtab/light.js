@@ -34,11 +34,65 @@ const numbers = Object.fromEntries(
   ]),
 );
 // Shadow, midtone and highlight anchors shared by scenery and weather.
+const seasonal = {
+  spring: [
+    [22, 14, 30],
+    [99, 50, 87],
+    [193, 109, 141],
+    [246, 181, 187],
+    [255, 245, 237],
+  ],
+  summer: [
+    [3, 15, 18],
+    [15, 75, 67],
+    [66, 151, 121],
+    [159, 208, 156],
+    [255, 250, 222],
+  ],
+  autumn: [
+    [26, 10, 26],
+    [107, 43, 59],
+    [209, 95, 52],
+    [255, 177, 80],
+    [255, 241, 207],
+  ],
+  winter: [
+    [5, 12, 30],
+    [33, 59, 105],
+    [96, 143, 205],
+    [201, 227, 251],
+    [248, 254, 255],
+  ],
+};
 const ramps = {
-  original: [[2, 6, 15], [33, 65, 110], [83, 141, 200], [158, 204, 239], [251, 253, 255]],
-  forest: [[2, 10, 9], [21, 78, 64], [68, 149, 113], [146, 211, 176], [249, 255, 246]],
-  lilac: [[11, 6, 20], [75, 54, 111], [147, 112, 193], [204, 182, 232], [255, 250, 255]],
-  clay: [[15, 7, 7], [104, 49, 37], [180, 103, 77], [235, 174, 137], [255, 252, 240]],
+  original: [
+    [2, 6, 15],
+    [33, 65, 110],
+    [83, 141, 200],
+    [158, 204, 239],
+    [251, 253, 255],
+  ],
+  forest: [
+    [2, 10, 9],
+    [21, 78, 64],
+    [68, 149, 113],
+    [146, 211, 176],
+    [249, 255, 246],
+  ],
+  lilac: [
+    [11, 6, 20],
+    [75, 54, 111],
+    [147, 112, 193],
+    [204, 182, 232],
+    [255, 250, 255],
+  ],
+  clay: [
+    [15, 7, 7],
+    [104, 49, 37],
+    [180, 103, 77],
+    [235, 174, 137],
+    [255, 252, 240],
+  ],
 };
 export function lighting(now, dark) {
   const { morning, delta, dayProgress, nightProgress } = solarPhase(now);
@@ -48,7 +102,12 @@ export function lighting(now, dark) {
   const blend = delta < 0 ? smooth(1 + delta / 1.1) : smooth(delta / 1.8);
   // Preserve the warm light around sunrise and sunset, especially in the sky.
   const warmth = delta < 0 ? blend : 1 - blend;
-  const ramp = ramps[localStorage.tabPalette] || ramps.original;
+  const { palette, season } = document.body.dataset;
+  const baseRamp = ramps[palette] || ramps.original;
+  const ramp =
+    seasonal[season]?.map((row, i) =>
+      row.map((v, j) => v * 0.66 + baseRamp[i][j] * 0.34),
+    ) || baseRamp;
   const tint = (rgb, strength = 0.88) => {
     const level = (rgb[0] * 0.21 + rgb[1] * 0.72 + rgb[2] * 0.07) / 64;
     const i = Math.floor(level);

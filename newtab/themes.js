@@ -1,3 +1,4 @@
+import { options, defaults, stored } from "./studio";
 const $ = (selector) => document.querySelector(selector);
 const blank = { name: "", link: "", avatar: "", dashboard: "" };
 const brand = "icons/horizon.svg";
@@ -6,7 +7,8 @@ const profile = () => ({
   dashboard: localStorage.tabDashboard || "",
   ...JSON.parse(localStorage.tabProfile || "{}"),
 });
-const style = () => ({
+export const style = () => ({
+  ...stored(),
   appearance: localStorage.tabAppearance || "auto",
   seconds: localStorage.tabSeconds || "no",
   palette: localStorage.tabPalette || "original",
@@ -14,6 +16,7 @@ const style = () => ({
   motion: localStorage.tabMotion || "auto",
 });
 const choices = {
+  ...options,
   appearance: ["auto", "light", "dark"],
   seconds: ["yes", "no"],
   palette: ["original", "forest", "lilac", "clay"],
@@ -62,8 +65,9 @@ async function inspect(data, logos) {
   check(data?.format === "horizon" && data.version === 1 && data.style);
   const out = { style: {} };
   for (const [k, allowed] of Object.entries(choices)) {
-    check(allowed.includes(data.style[k]));
-    out.style[k] = data.style[k];
+    const value = data.style[k] ?? defaults[k];
+    check(allowed.includes(value));
+    out.style[k] = value;
   }
   if (data.profile) {
     const { name, avatar, link, dashboard } = data.profile;
@@ -91,7 +95,8 @@ async function inspect(data, logos) {
   if (data.apps !== undefined) {
     check(Array.isArray(data.apps) && data.apps.length <= 500);
 
-    out.apps = data.apps.map(({ name, url: href, img }) => {
+    out.apps = data.apps.map(({ name, url: href, img, folder = "" }) => {
+      check(typeof folder === "string" && folder.length <= 40);
       check(
         typeof name === "string" &&
           name.trim() &&
@@ -99,14 +104,17 @@ async function inspect(data, logos) {
           typeof img === "string",
       );
       if (img && !logos.includes(img)) check(url(img).startsWith("https:"));
-      return { name, url: url(href), img };
+      return { name, url: url(href), img, folder: folder.trim() };
     });
   }
   return out;
 }
-function store(data) {
+export function store(data) {
   const s = data.style;
   const entries = {
+    tabStudio: JSON.stringify(
+      Object.fromEntries(Object.keys(options).map((k) => [k, s[k]])),
+    ),
     tabAppearance: s.appearance,
     tabSeconds: s.seconds,
     tabPalette: s.palette,

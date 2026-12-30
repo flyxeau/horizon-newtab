@@ -626,7 +626,10 @@ form small {
 
 /* A single sky continues behind the controls, even with multiple rows. */
 body {
-  background-image: linear-gradient(transparent 8%, color-mix(in srgb, var(--sky, transparent) 42%, transparent) 78%);
+  background-image: linear-gradient(
+    transparent 8%,
+    color-mix(in srgb, var(--sky, transparent) 42%, transparent) 78%
+  );
 }
 body.dark {
   --card: color-mix(in srgb, var(--paper) 89%, white);
@@ -637,7 +640,9 @@ body.dark {
 body.dark .bar,
 body.dark .logo {
   background: #ffffff0e;
-  box-shadow: inset 0 1px #ffffff07, 0 5px 16px #0001;
+  box-shadow:
+    inset 0 1px #ffffff07,
+    0 5px 16px #0001;
 }
 body.dark h1 {
   color: color-mix(in srgb, var(--accent, #e1eaff) 26%, white);
@@ -655,13 +660,29 @@ body:has(#apps > :nth-child(7)) main {
 }
 @media (min-width: 601px) {
   body:has(#apps > :nth-child(7)) {
-    & header { padding-block: 17px; }
-    & h1 { font-size: clamp(62px, 9.2vh, 92px); margin-bottom: 8px; }
-    & .bar { margin: clamp(14px, 2.4vh, 26px) auto; }
-    & main .heading { margin-bottom: 12px; }
-    & .logo { width: clamp(46px, 6vh, 56px); height: clamp(46px, 6vh, 56px); }
-    & .app { gap: 6px; }
-    & #apps { row-gap: 16px; }
+    & header {
+      padding-block: 17px;
+    }
+    & h1 {
+      font-size: clamp(62px, 9.2vh, 92px);
+      margin-bottom: 8px;
+    }
+    & .bar {
+      margin: clamp(14px, 2.4vh, 26px) auto;
+    }
+    & main .heading {
+      margin-bottom: 12px;
+    }
+    & .logo {
+      width: clamp(46px, 6vh, 56px);
+      height: clamp(46px, 6vh, 56px);
+    }
+    & .app {
+      gap: 6px;
+    }
+    & #apps {
+      row-gap: 16px;
+    }
   }
 }
 body.dark::before {
@@ -676,9 +697,15 @@ body.dark::before {
 }
 @media (min-width: 601px) and (max-height: 750px) {
   body:has(#apps > :nth-child(7)) {
-    & header { padding-block: 12px; }
-    & main { margin-top: 6px; }
-    & .bar { margin-block: 14px; }
+    & header {
+      padding-block: 12px;
+    }
+    & main {
+      margin-top: 6px;
+    }
+    & .bar {
+      margin-block: 14px;
+    }
   }
 }
 
@@ -774,4 +801,299 @@ dialog:has(#preferences) {
     grid-template-columns: 1fr;
     gap: 0;
   }
+}
+
+/* Studio */
+#studio {
+  width: auto;
+  padding: 8px 12px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+}
+dialog:has(#studioForm) {
+  width: min(366px, 96%);
+  margin: auto 18px auto auto;
+  padding: 20px;
+  max-height: 96vh;
+  scrollbar-width: thin;
+}
+dialog:has(#studioForm)::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+#studioForm fieldset {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  margin: 0 0 16px;
+}
+#studioForm legend {
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+#studioForm fieldset button {
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 2px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--field);
+  color: inherit;
+}
+#studioForm fieldset button[aria-pressed="true"] {
+  border-color: var(--detail);
+  box-shadow: 0 0 0 1px var(--detail);
+}
+.presets button:before {
+  content: "";
+  width: 85%;
+  height: 22px;
+  border-radius: 6px;
+  background: linear-gradient(
+    145deg,
+    #bfdfff 40%,
+    #689cd0 41% 65%,
+    #21416e 66%
+  );
+}
+.presets [data-preset="forest"]:before {
+  filter: hue-rotate(-59deg);
+}
+.presets [data-preset="lilac"]:before {
+  filter: hue-rotate(55deg);
+}
+.presets [data-preset="clay"]:before {
+  filter: hue-rotate(166deg);
+}
+#studioForm .swatches button {
+  flex: none;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  background: var(--fg);
+}
+#studioForm .swatches button:nth-of-type(2) {
+  background: #78c7a6;
+}
+#studioForm .swatches button:nth-of-type(3) {
+  background: #ed8da8;
+}
+#studioForm .swatches button:nth-of-type(4) {
+  background: #f6ab62;
+}
+#studioForm .swatches button:nth-of-type(5) {
+  background: #7db8f9;
+}
+#studioForm .swatches button:nth-of-type(6) {
+  background: #be9af7;
+}
+#studioForm .swatches button[aria-pressed="true"] {
+  outline: 1px solid var(--fg);
+  border-color: var(--card);
+}
+.dials span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  font-size: 20px;
+  letter-spacing: -0.05em;
+  gap: 3px;
+}
+.dials b {
+  background: var(--line);
+  font-size: 16px;
+  padding: 2px;
+  border-radius: 4px;
+}
+.dials [data-dial="mono"] span {
+  font-family: Mono;
+}
+#studioForm label {
+  margin-bottom: 12px;
+}
+#studioForm select {
+  margin-top: 5px;
+  padding: 7px;
+  min-height: 34px;
+}
+#studioForm .credits {
+  margin-top: 5px;
+}
+#studioForm #resetStudio {
+  font-size: 13px;
+  width: auto;
+  padding: 6px;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  #studio span {
+    display: none;
+  }
+  dialog:has(#studioForm) {
+    margin: auto auto 0;
+    max-height: 62vh;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1450px) {
+  body:has(dialog[open] #studioForm) main {
+    transform: translateX(-11vw);
+    width: min(60vw, 650px);
+  }
+}
+
+body[data-layout="minimal"]:not(.quick-search) .bar,
+body:not([data-layout="all"]) main section {
+  display: none;
+}
+body[data-layout="minimal"] main {
+  margin-top: 16vh;
+}
+#face,
+#split,
+body:is([data-dial="split"], [data-dial="analog"]) #time,
+body[data-dial="analog"] #seconds {
+  display: none;
+}
+body[data-dial="modern"] h1,
+body[data-dial="split"] h1 {
+  font-family: Geist;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.06em;
+}
+body[data-size="small"] h1 {
+  font-size: clamp(50px, 7vh, 72px);
+}
+body[data-size="large"] h1 {
+  font-size: min(15vw, 13vh, 135px);
+}
+#period:not(:empty) {
+  font: 550 0.22em Geist;
+  letter-spacing: 0;
+  margin-left: 10px;
+}
+body[data-dial="split"] #split {
+  display: inline-flex;
+  gap: 0.12em;
+  font-size: 0.84em;
+}
+#split span {
+  padding: 0.1em 0.16em 0.13em 0.1em;
+  border: 1px solid var(--line);
+  border-radius: 0.2em;
+  background:
+    linear-gradient(transparent 49%, var(--line) 49% 51%, transparent 51%),
+    var(--card);
+}
+body[data-dial="analog"] #face {
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px #0001;
+}
+#face:before,
+#face:after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    currentColor 0deg 1.5deg,
+    transparent 1.5deg 30deg
+  );
+  mask-image: radial-gradient(transparent 61%, black 62%);
+}
+#face:after {
+  inset: 46%;
+  background: var(--fg);
+  mask: none;
+}
+#face b {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 37%;
+  background: currentColor;
+  border-radius: 5px;
+  transform-origin: bottom;
+}
+#face #hour {
+  height: 25%;
+  width: 4px;
+  left: calc(50% - 2px);
+}
+#face #second {
+  width: 1px;
+  left: 50%;
+  background: var(--accent, #f3865a);
+  height: 43%;
+}
+@media (max-width: 500px) {
+  body h1 {
+    font-size: min(15vw, 75px);
+  }
+}
+#folderApps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 18px 6px;
+}
+.logo.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 7px;
+  gap: 2px;
+  place-items: center;
+}
+.logo.mosaic .logo {
+  width: 17px;
+  height: 17px;
+  border: none;
+  box-shadow: none;
+  background: none;
+  font-size: 12px;
+}
+.logo.mosaic img {
+  width: 100%;
+  height: 100%;
+}
+.app.target .logo {
+  outline: 2px solid var(--accent, var(--fg));
+}
+.app[draggable="true"] {
+  cursor: grab;
+}
+.app[draggable="true"] img {
+  pointer-events: none;
+}
+@media (min-width: 601px) {
+  .art {
+    --scene-height: calc(20.8vw * var(--zoom, 1));
+  }
+  .art canvas,
+  body.dark .art canvas {
+    width: calc(100% * var(--zoom, 1));
+    right: min(0px, calc(50% - 50% * var(--zoom, 1)));
+  }
+  body:has(.art) .art canvas {
+    min-width: 100%;
+  }
+}
+.app[draggable="true"][title^="Dossier"] .text span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
 }

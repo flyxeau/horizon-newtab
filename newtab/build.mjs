@@ -23,6 +23,7 @@ await mkdir(join(source, "newtab"), { recursive: true });
 for (const name of [
   "page.js",
   "themes.js",
+  "studio.js",
   "panorama.js",
   "effects.js",
   "weather.js",

@@ -1,4 +1,5 @@
-import { drawProfile, customize } from "./themes";
+import { paint, tick, defaults as studioDefaults } from "./studio";
+import { style, store, drawProfile, customize } from "./themes";
 import * as meteo from "./weather";
 import {
   cities,
@@ -10,6 +11,7 @@ import {
 } from "./solar";
 import {
   createIcons,
+  SlidersHorizontal,
   ArrowUpRight,
   Search,
   Palette,
@@ -39,6 +41,7 @@ import { landscape } from "./panorama";
 const icons = () =>
   createIcons({
     icons: {
+      SlidersHorizontal,
       ArrowUpRight,
       Search,
       Palette,
@@ -78,10 +81,14 @@ function icon(name) {
 }
 let stopLandscape;
 const browserTheme = matchMedia("(prefers-color-scheme: dark)");
+let draft, active;
 function theme() {
+  active = draft || style();
   drawProfile();
   const mode = localStorage.tabAppearance || "auto";
   const dark = mode === "auto" ? browserTheme.matches : mode === "dark";
+  paint(active, dark);
+  clock();
   stopLandscape?.();
   const w = meteo.weather();
   const report = $("#forecast");
@@ -92,14 +99,15 @@ function theme() {
   let lastSymbol;
   stopLandscape = landscape($("canvas"), dark, w, (night) => {
     if (report.hidden) return;
-    const symbol = {
-      cloud: "cloud",
-      rain: "cloud-rain",
-      storm: "cloud-lightning",
-      snow: "snowflake",
-      fog: "cloud-fog",
-      clear: night ? "moon" : "sun",
-    }[w.kind] || "cloud";
+    const symbol =
+      {
+        cloud: "cloud",
+        rain: "cloud-rain",
+        storm: "cloud-lightning",
+        snow: "snowflake",
+        fog: "cloud-fog",
+        clear: night ? "moon" : "sun",
+      }[w.kind] || "cloud";
     if (symbol === lastSymbol) return;
     lastSymbol = symbol;
     report.firstElementChild?.remove();
@@ -136,17 +144,8 @@ $("#theme").onclick = () => {
   theme();
 };
 function clock() {
-  const d = new Date();
-  $("#time").textContent = d.toTimeString().slice(0, 5);
-  $("#seconds").textContent = d.toTimeString().slice(5, 8);
-  $("#date").textContent = d.toLocaleDateString("fr-FR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  tick(active, new Date());
 }
-clock();
 setInterval(clock, 1000);
 const dialog = $("dialog");
 function modal(title, selector) {
@@ -190,7 +189,7 @@ function save() {
   render();
 }
 function render() {
-  const list = apps.map((app, i) => {
+  function cardFor(app, i) {
     const logo = element("span", app.name[0].toUpperCase());
     logo.className = "logo";
     if (app.img) {
@@ -198,9 +197,7 @@ function render() {
       img.alt = "";
       img.referrerPolicy = "no-referrer";
       img.onerror = () => (logo.textContent = app.name[0].toUpperCase());
-      img.src = logos.includes(app.img)
-        ? "/icons/" + app.img + ".svg"
-        : app.img;
+      img.src = logos.includes(app.img) ? "icons/" + app.img + ".svg" : app.img;
       logo.replaceChildren(img);
     }
     const text = element(
@@ -219,6 +216,64 @@ function render() {
       card.href = app.url;
     }
     return card;
+  }
+  const groups = new Map(),
+    list = [];
+  let dragged;
+  apps.forEach((app, i) => {
+    const card = cardFor(app, i);
+    if (editing) {
+      card.draggable = true;
+      card.title = app.folder
+        ? "Dossier · " + app.folder
+        : "Glisser pour déplacer";
+      card.ondragstart = (e) => {
+        dragged = i;
+        e.dataTransfer.setData("text/plain", app.name);
+      };
+      card.ondragend = () => {
+        dragged = undefined;
+        card.classList.remove("target");
+      };
+      card.ondragover = (e) => {
+        if (dragged !== undefined) {
+          e.preventDefault();
+          card.classList.add("target");
+        }
+      };
+      card.ondragleave = () => card.classList.remove("target");
+      card.ondrop = (e) => {
+        e.preventDefault();
+        if (dragged === undefined) return;
+        apps.splice(i, 0, ...apps.splice(dragged, 1));
+        save();
+      };
+    }
+    if (editing && app.folder)
+      card.querySelector(".text span").textContent = app.folder;
+    if (editing || !app.folder) {
+      list.push(card);
+      return;
+    }
+    if (!groups.has(app.folder)) {
+      const members = [],
+        grid = element("span"),
+        text = element("span", element("strong", app.folder));
+      grid.className = "logo mosaic";
+      text.className = "text";
+      const folder = element("button", grid, text);
+      folder.className = "app folder";
+      folder.onclick = () => {
+        modal(app.folder, "#folder-template");
+        $("#folderApps").replaceChildren(...members);
+      };
+      groups.set(app.folder, { members, grid });
+      list.push(folder);
+    }
+    const { members, grid } = groups.get(app.folder);
+    members.push(card);
+    if (members.length <= 4)
+      grid.append(card.querySelector(".logo").cloneNode(true));
   });
   $("#apps").replaceChildren(
     ...(list.length ? list : [element("p", "Ajoute ton premier raccourci.")]),
@@ -238,6 +293,9 @@ function editor(i) {
   );
   const f = $("form");
   f.label.value = a.name;
+  f.folder.value = a.folder || "";
+  for (const name of new Set(apps.map((a) => a.folder).filter(Boolean)))
+    $("#folders").append(new Option(name, name));
   f.url.value = a.url;
   f.image.value = known ? "" : a.img;
   for (const sample of samples) f.logo.add(new Option(sample.name, sample.img));
@@ -259,6 +317,7 @@ function editor(i) {
     if (!name || !URL.canParse(f.url.value)) return;
     apps[i] = {
       name,
+      folder: f.folder.value.trim(),
       url: new URL(f.url.value).href,
       img: f.logo.value || f.image.value,
     };
@@ -322,6 +381,15 @@ function suggest() {
 }
 search.oninput = search.onfocus = suggest;
 function destination(q) {
+  const match = q.match(/^!(yt|gh|wiki)\s+(.+)$/i);
+  if (match) {
+    const bases = {
+      yt: "https://www.youtube.com/results?search_query=",
+      gh: "https://github.com/search?q=",
+      wiki: "https://fr.wikipedia.org/w/index.php?search=",
+    };
+    return bases[match[1].toLowerCase()] + encodeURIComponent(match[2]);
+  }
   if (/^https?:\/\//i.test(q) && URL.canParse(q)) return q;
   if (
     /^(localhost|(?:[\w-]+\.)+[a-z]{2,}|(?:\d+\.){3}\d+)(:\d+)?([/?#]\S*)?$/i.test(
@@ -340,7 +408,12 @@ function go() {
     return suggestions.children[selected].click();
   const url = destination(q);
   if (url) return location.assign(url);
-  const api = globalThis.browser?.search ?? chrome.search;
+  const api = globalThis.browser?.search ?? globalThis.chrome?.search;
+  if (!api) {
+    search.placeholder = "Recherche disponible dans l’extension";
+    search.value = "";
+    return;
+  }
   api.query({ text: q, disposition: "CURRENT_TAB" });
 }
 $("#go").onclick = go;
@@ -349,12 +422,14 @@ document.onkeydown = (e) => {
   if (e.key === "Escape") {
     dismiss();
     search.blur();
+    document.body.classList.remove("quick-search");
   }
   if (
     ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") ||
     (e.key === "/" && document.activeElement !== search)
   ) {
     e.preventDefault();
+    document.body.classList.add("quick-search");
     search.select();
     search.focus();
   }
@@ -368,6 +443,64 @@ document.onkeydown = (e) => {
       a.classList.toggle("active", i === selected),
     );
   }
+};
+$("#studio").onclick = () => {
+  modal("Studio", "#studio-template");
+  const form = $("#studioForm");
+  draft = style();
+  function preview() {
+    document.body.classList.remove("quick-search");
+    for (const input of form.querySelectorAll("select"))
+      input.value = draft[input.name];
+    for (const b of form.querySelectorAll(
+      "[data-preset],[data-accent],[data-dial]",
+    )) {
+      const key = b.dataset.preset
+        ? "palette"
+        : b.dataset.dial
+          ? "dial"
+          : "accent";
+      const value = b.dataset.preset || b.dataset.dial || b.dataset.accent;
+      b.setAttribute("aria-pressed", draft[key] === value);
+      b.onclick = () => {
+        draft[key] = value;
+        preview();
+      };
+    }
+    theme();
+  }
+  form.onchange = (e) => {
+    draft[e.target.name] = e.target.value;
+    preview();
+  };
+  $("#resetStudio").onclick = () => {
+    draft = {
+      ...draft,
+      ...studioDefaults,
+      palette: "original",
+      motion: "auto",
+      seconds: "no",
+    };
+    preview();
+  };
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    try {
+      store({ style: draft });
+      dialog.close();
+    } catch (err) {
+      form.querySelector("[role=status]").textContent = err.message;
+    }
+  };
+  dialog.addEventListener(
+    "close",
+    () => {
+      draft = undefined;
+      theme();
+    },
+    { once: true },
+  );
+  preview();
 };
 $("#personal").onclick = () => {
   modal("Personnaliser", "#customize-form");
@@ -482,9 +615,9 @@ $("#settings").onclick = () => {
     localStorage.tabRise = f.rise.value;
     localStorage.tabSet = f.set.value;
     localStorage.tabAppearance = f.appearance.value;
+    localStorage.tabSeconds = f.seconds.value;
     theme();
     meteo.updateWeather(theme);
-    localStorage.tabSeconds = f.seconds.value;
     $("#seconds").hidden = f.seconds.value !== "yes";
     dialog.close();
   };
@@ -510,6 +643,7 @@ window.onstorage = (e) => {
 
   if (
     [
+      "tabStudio",
       "tabDashboard",
       "tabProfile",
       "tabPalette",
@@ -518,7 +652,7 @@ window.onstorage = (e) => {
     ].includes(e.key)
   )
     theme();
-  if (e.key === "tabSeconds") $("#seconds").hidden = e.newValue !== "yes";
+  if (e.key === "tabSeconds") theme();
 };
 render();
 

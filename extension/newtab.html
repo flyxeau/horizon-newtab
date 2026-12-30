@@ -19,6 +19,9 @@
       <a id="dashboard" hidden title="Ouvrir le dashboard"
         ><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a
       >
+      <button id="studio" title="Studio" aria-label="Studio">
+        <i data-lucide="sliders-horizontal"></i><span>Studio</span>
+      </button>
       <button
         id="personal"
         title="Personnaliser et partager"
@@ -32,11 +35,19 @@
       </button>
     </header>
     <main>
-      <h1><span id="time"></span><small id="seconds"></small></h1>
+      <h1>
+        <span id="time"></span
+        ><span id="split" aria-hidden="true"
+          ><span id="hours"></span><span id="minutes"></span></span
+        ><span id="face" aria-hidden="true"
+          ><b id="hour"></b><b id="minute"></b><b id="second"></b></span
+        ><small id="seconds"></small><small id="period"></small>
+      </h1>
       <div id="date"></div>
       <div class="bar" role="search">
         <i data-lucide="search"></i>
         <input
+          title="Accès directs · !yt YouTube · !gh GitHub · !wiki Wikipédia"
           id="search"
           autocomplete="off"
           type="search"
@@ -65,8 +76,14 @@
         <canvas width="500" height="104" aria-hidden="true"></canvas>
       </div>
     </div>
-    <a id="attribution" href="https://open-meteo.com/" target="_blank"
-      rel="noreferrer" hidden>Open-Meteo</a>
+    <a
+      id="attribution"
+      href="https://open-meteo.com/"
+      target="_blank"
+      rel="noreferrer"
+      hidden
+      >Open-Meteo</a
+    >
     <dialog aria-labelledby="title">
       <div class="heading">
         <h2 id="title"></h2>
@@ -207,6 +224,14 @@
             placeholder="Mon service"
         /></label>
         <label
+          >Dossier <small>facultatif</small
+          ><input
+            name="folder"
+            list="folders"
+            maxlength="40"
+            placeholder="Ex. Homelab" /><datalist id="folders"></datalist
+        ></label>
+        <label
           >Adresse<input
             type="url"
             required
@@ -241,21 +266,24 @@
     <template id="settings-form"
       ><form id="preferences">
         <div class="preference-pair">
-          <label><span><i data-lucide="palette"></i>Thème</span>
+          <label
+            ><span><i data-lucide="palette"></i>Thème</span>
             <select name="appearance">
               <option value="auto">Suivre le navigateur</option>
               <option value="light">Clair</option>
               <option value="dark">Sombre</option>
             </select>
           </label>
-          <label><span><i data-lucide="clock"></i>Horloge</span>
+          <label
+            ><span><i data-lucide="clock"></i>Horloge</span>
             <select name="seconds">
               <option value="no">Heures et minutes</option>
               <option value="yes">Avec les secondes</option>
             </select>
           </label>
         </div>
-        <label><span><i data-lucide="sun"></i>Lieu et horaires du soleil</span>
+        <label
+          ><span><i data-lucide="sun"></i>Lieu et horaires du soleil</span>
           <select name="solar" aria-describedby="solarInfo">
             <option value="auto">Ma position · automatique</option>
             <option value="manual">Horaires manuels</option>
@@ -263,16 +291,23 @@
         </label>
         <p id="solarInfo" role="status"></p>
         <div class="sun-hours preference-pair">
-          <label><span><i data-lucide="sunrise"></i>Lever</span><select name="rise"></select></label>
-          <label><span><i data-lucide="sunset"></i>Coucher</span><select name="set"></select></label>
+          <label
+            ><span><i data-lucide="sunrise"></i>Lever</span
+            ><select name="rise"></select
+          ></label>
+          <label
+            ><span><i data-lucide="sunset"></i>Coucher</span
+            ><select name="set"></select
+          ></label>
         </div>
-        <label><span><i data-lucide="cloud"></i>Météo du paysage</span>
+        <label
+          ><span><i data-lucide="cloud"></i>Météo du paysage</span>
           <select name="weather" aria-describedby="weatherInfo"></select>
         </label>
         <p id="weatherInfo" role="status"></p>
         <div class="credits">
           <span
-            >Créé par
+            >Horizon 1.6.0 · Créé par
             <a
               href="https://flyxo.pro/"
               rel="noopener noreferrer"
@@ -282,5 +317,146 @@
         </div>
       </form></template
     >
+    <template id="folder-template"><div id="folderApps"></div></template>
+    <template id="studio-template"
+      ><form id="studioForm">
+        <fieldset class="presets">
+          <legend>Palette</legend>
+          <button type="button" data-preset="original">Alpin</button
+          ><button type="button" data-preset="forest">Forêt</button
+          ><button type="button" data-preset="lilac">Lilas</button
+          ><button type="button" data-preset="clay">Argile</button>
+        </fieldset>
+        <fieldset class="swatches">
+          <legend>Accent</legend>
+          <button
+            type="button"
+            title="Palette"
+            aria-label="Palette"
+            data-accent="default"
+          ></button
+          ><button
+            type="button"
+            title="Menthe"
+            aria-label="Menthe"
+            data-accent="mint"
+          ></button
+          ><button
+            type="button"
+            title="Rose"
+            aria-label="Rose"
+            data-accent="rose"
+          ></button
+          ><button
+            type="button"
+            title="Abricot"
+            aria-label="Abricot"
+            data-accent="amber"
+          ></button
+          ><button
+            type="button"
+            title="Ciel"
+            aria-label="Ciel"
+            data-accent="blue"
+          ></button
+          ><button
+            type="button"
+            title="Violet"
+            aria-label="Violet"
+            data-accent="violet"
+          ></button>
+        </fieldset>
+        <fieldset class="dials">
+          <legend>Horloge</legend>
+          <button type="button" data-dial="mono"><span>09:41</span>Mono</button
+          ><button type="button" data-dial="modern">
+            <span>09:41</span>Geist</button
+          ><button type="button" data-dial="split">
+            <span><b>09</b> <b>41</b></span
+            >Volets</button
+          ><button type="button" data-dial="analog">
+            <span><i data-lucide="clock"></i></span>Cadran
+          </button>
+        </fieldset>
+        <div class="sun-hours">
+          <label
+            >Taille<select name="size">
+              <option value="small">Petite</option>
+              <option value="normal">Normale</option>
+              <option value="large">Grande</option>
+            </select></label
+          ><label
+            >Date<select name="date">
+              <option value="full">Complète</option>
+              <option value="short">Sans année</option>
+              <option value="none">Masquée</option>
+            </select></label
+          >
+        </div>
+        <div class="sun-hours">
+          <label
+            >Format<select name="format">
+              <option value="24">24 heures</option>
+              <option value="12">12 heures</option>
+            </select></label
+          ><label
+            >Secondes<select name="seconds">
+              <option value="no">Masquées</option>
+              <option value="yes">Visibles</option>
+            </select></label
+          >
+        </div>
+        <div class="sun-hours">
+          <label
+            >Saison<select name="season">
+              <option value="classic">Classique</option>
+              <option value="auto">Automatique</option>
+              <option value="spring">Printemps</option>
+              <option value="summer">Été</option>
+              <option value="autumn">Automne</option>
+              <option value="winter">Hiver</option>
+            </select></label
+          ><label
+            >Paysage<select name="height">
+              <option value="85">85 %</option>
+              <option value="100">100 %</option>
+              <option value="115">115 %</option>
+              <option value="130">130 %</option>
+            </select></label
+          >
+        </div>
+        <div class="sun-hours">
+          <label
+            >Lune<select name="moon">
+              <option value="full">Pleine</option>
+              <option value="real">Phase réelle</option>
+            </select></label
+          ><label
+            >Animations<select name="motion">
+              <option value="auto">Automatiques</option>
+              <option value="still">Désactivées</option>
+            </select></label
+          >
+        </div>
+        <div class="sun-hours">
+          <label
+            >Étoiles filantes<select name="events">
+              <option value="yes">Activées</option>
+              <option value="no">Désactivées</option>
+            </select></label
+          ><label
+            >Affichage<select name="layout">
+              <option value="all">Tout afficher</option>
+              <option value="search">Recherche</option>
+              <option value="minimal">Minimaliste</option>
+            </select></label
+          >
+        </div>
+        <div class="credits">
+          <button type="button" id="resetStudio">Réinitialiser</button
+          ><button class="primary">Enregistrer</button>
+        </div>
+        <small role="status"></small></form
+    ></template>
   </body>
 </html>

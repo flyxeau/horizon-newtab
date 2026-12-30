@@ -17,7 +17,7 @@ L’import et l’export des thèmes s’effectuent localement. Un fichier JSON 
 
 ## Navigation
 
-Les recherches validées sont confiées au moteur par défaut par l’API du navigateur. Les adresses saisies et les raccourcis ouvrent le site demandé. Les sites visités appliquent leurs propres politiques. Une icône personnalisée hébergée sur un site externe est chargée depuis ce site à l’affichage du raccourci. Il reçoit donc une requête réseau et l’adresse IP de connexion. Les icônes fournies avec Horizon sont locales.
+Les recherches ordinaires sont confiées au moteur par défaut par l’API du navigateur. Les préfixes facultatifs `!yt`, `!gh` et `!wiki` ouvrent directement la recherche de YouTube, GitHub ou Wikipédia avec les termes saisis après le préfixe. Les adresses saisies et les raccourcis ouvrent le site demandé. Les sites visités appliquent leurs propres politiques. Une icône personnalisée hébergée sur un site externe est chargée depuis ce site à l’affichage du raccourci. Il reçoit donc une requête réseau et l’adresse IP de connexion. Les icônes fournies avec Horizon sont locales.
 
 ## Suppression et contact
 

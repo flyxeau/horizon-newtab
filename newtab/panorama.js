@@ -1,3 +1,4 @@
+import { getMoonIllumination } from "suncalc";
 import { atmosphere } from "./effects";
 import { lighting } from "./light";
 // Use one small tile instead of updating a full-screen canvas every frame.
@@ -12,7 +13,12 @@ function starTile() {
   for (let i = 0; i < 80; i++) {
     ctx.globalAlpha = 0.18 + rand() * 0.43;
     const size = i % 4 ? 1 : 2;
-    ctx.fillRect(Math.floor(rand() * tile.width), Math.floor(rand() * tile.height), size, size);
+    ctx.fillRect(
+      Math.floor(rand() * tile.width),
+      Math.floor(rand() * tile.height),
+      size,
+      size,
+    );
   }
   return "url(" + tile.toDataURL() + ")";
 }
@@ -74,6 +80,51 @@ function scene(canvas, dark, now, weather, onLight) {
     [205, 37],
     [349, 41],
   ];
+  const { season, events } = body.dataset;
+  const phase = body.dataset.moon === "real" ? getMoonIllumination(now) : null;
+  const still =
+    body.dataset.motion === "still" ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function details(t) {
+    if (still) return;
+    const fireflies = season === "summer";
+    const color = {
+      spring: "#ff9fbf",
+      summer: "#fbff84",
+      autumn: "#ffa552",
+      winter: "#f4fbff",
+    }[season];
+    if (color && !["snow", "storm", "rain"].includes(weather.kind)) {
+      for (let j = 0; j < 68; j++) {
+        const x = (j * 157 + 6 + Math.sin(j + t * 0.7) * 4 + t * 2) % 500;
+        const y = fireflies
+          ? 72 + Math.sin(j + t) * 6 + (j % 23)
+          : ((j * 41 + t * (4 + (j % 4))) % 80) + 24;
+        c.globalAlpha =
+          (fireflies ? night : Math.min(1, (y - 24) / 20)) *
+          (0.62 + 0.38 * Math.sin(t * 2 + j));
+        box(x, y, fireflies || season === "winter" ? 1 : 2, 1, color);
+      }
+    }
+    const age = t % 58;
+    if (events === "yes" && night && age > 12 && age < 13.6) {
+      for (let j = 0; j < 22; j++) {
+        c.globalAlpha =
+          night *
+          effects.visibility *
+          (1 - j / 22) *
+          Math.sin(((age - 12) * Math.PI) / 1.6);
+        box(
+          365 - (age - 12) * 50 + j,
+          12 + (age - 12) * 16 - j / 3,
+          1,
+          1,
+          "white",
+        );
+      }
+    }
+    c.globalAlpha = 1;
+  }
   function frame(t) {
     c.clearRect(0, 0, canvas.width, canvas.height);
     c.fillStyle = gradient;
@@ -98,7 +149,14 @@ function scene(canvas, dark, now, weather, onLight) {
     }
     disc(sun, 16, solar, sunlight * effects.visibility);
     if (night) {
-      const glow = c.createRadialGradient(moon.x, moon.y, 8, moon.x, moon.y, 36);
+      const glow = c.createRadialGradient(
+        moon.x,
+        moon.y,
+        8,
+        moon.x,
+        moon.y,
+        36,
+      );
       glow.addColorStop(0, "#ffe8b639");
       glow.addColorStop(1, "#ffe8b600");
       c.fillStyle = glow;
@@ -107,7 +165,22 @@ function scene(canvas, dark, now, weather, onLight) {
         c.fillRect(moon.x - 36, y, 72, 1);
       }
     }
-    disc(moon, 12, "#fff1c8", night * effects.visibility);
+    if (!phase) disc(moon, 12, "#fff1c8", night * effects.visibility);
+    else if (night) {
+      disc(moon, 12, ink, night * effects.visibility * 0.58);
+      c.globalAlpha = night * effects.visibility;
+      for (let y = -12; y <= 12; y++) {
+        const w = Math.round(Math.sqrt(150 - y * y));
+        const width = Math.round((2 * w + 1) * phase.fraction);
+        box(
+          moon.x + (phase.waxing ? w + 1 - width : -w),
+          moon.y + y,
+          width,
+          1,
+          "#fff1c8",
+        );
+      }
+    }
     c.globalAlpha = 1;
     clouds.forEach(({ x, strips }, i) => {
       const left = ((x + 50 + Math.floor(t * (0.45 + i * 0.08))) % 550) - 50;
@@ -128,6 +201,7 @@ function scene(canvas, dark, now, weather, onLight) {
     c.globalAlpha = 1;
     c.drawImage(foreground, 0, 0);
     effects.front(c, t);
+    details(t);
   }
   function ridge(points, color, rough, shade) {
     let ys = [];
@@ -318,7 +392,7 @@ export function landscape(canvas, dark, weather, onLight) {
     }
     if (document.hidden) return;
     frame(elapsed / 1000);
-    if (reduced.matches || localStorage.tabMotion === "still") {
+    if (reduced.matches || document.body.dataset.motion === "still") {
       start = undefined;
       timer = setInterval(() => frame(elapsed / 1000), 10000);
       return;

@@ -70,6 +70,16 @@ Télécharge l’archive de ton navigateur dans [Releases](https://github.com/fl
 
 **Thèmes** · Exporte ton style en JSON pour le partager. Le profil et les raccourcis restent exclus par défaut. Vérifie les liens si tu choisis de les joindre.
 
+### Studio 1.6
+
+Choisis Alpin, Forêt, Lilas ou Argile. La saison **Classique** conserve les couleurs de la 1.5. Le mode **Automatique** suit les saisons météorologiques par mois et utilise l’hémisphère du lieu choisi, par défaut celui de Paris. Les effets de saison sont décoratifs. La météo reste indépendante.
+
+Choisis une horloge, une couleur d’accent et un affichage dans **Studio**. Ferme avec Échap pour annuler l’aperçu ou enregistre pour retrouver le résultat dans les prochains onglets. En mode minimaliste, la touche `/` révèle la recherche.
+
+Dans **Gérer**, déplace les raccourcis par glisser-déposer ou avec les flèches de leur fiche. Attribue le même nom de dossier à plusieurs raccourcis pour les regrouper. Efface le nom du dossier pour en sortir un raccourci.
+
+Les préfixes `!yt`, `!gh` et `!wiki` suivis d’une espace et de ta requête ouvrent YouTube, GitHub ou Wikipédia.
+
 ### Au clavier
 
 | Touche | Action |
