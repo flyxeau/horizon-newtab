@@ -17,15 +17,43 @@ try {
   await p.goto("chrome://newtab/");
   await p.waitForSelector(".app");
   assert.equal(await p.locator(".app").count(), 6);
+  assert.equal(await p.locator("header #tools").count(), 0);
+  await p.keyboard.press("n");
+  await p.fill("#notes", "Local only / pn");
+  await p.keyboard.press("Escape");
   await p.click("#tools");
-  await p.fill("#notes", "Local only");
   await p.click("#startTimer");
+  await p.click("#returnHome");
   await p.reload();
   await p.waitForSelector("#countdown");
-  await p.click("#tools");
-  assert.equal(await p.inputValue("#notes"), "Local only");
+  await p.click("#countdown");
+  await p.click("#startTimer");
+  assert.ok(
+    await p.evaluate(() => JSON.parse(localStorage.horizonTimer).left > 0),
+  );
+  await p.click("#startTimer");
+  await p.click("#noteTab");
+  assert.equal(await p.inputValue("#notes"), "Local only / pn");
+  await p.click("#noteTimer");
+  for (let round = 1; round <= 4; round++) {
+    await p.evaluate(() => {
+      const state = JSON.parse(localStorage.horizonTimer);
+      state.end = Date.now() - 1000;
+      localStorage.horizonTimer = JSON.stringify(state);
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    assert.match(
+      await p.textContent("#remaining"),
+      round === 4 ? /^14:5/ : /^04:5/,
+    );
+    await p.click("#skipTimer");
+    assert.equal(await p.textContent("#remaining"), "25:00");
+    await p.click("#startTimer");
+  }
+  assert.equal(await p.locator("#rounds .lit").count(), 1);
   await p.click("#resetTimer");
-  await p.click("#close");
+  await p.click("#returnHome");
+  assert.ok(await p.isHidden("#countdown"));
   for (const [lang, title] of [
     ["es", "Ajustes"],
     ["de", "Einstellungen"],

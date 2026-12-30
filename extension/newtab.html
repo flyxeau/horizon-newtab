@@ -19,13 +19,6 @@
       <a id="dashboard" hidden title="Ouvrir le dashboard"
         ><i data-lucide="layout-dashboard"></i> <span>Dashboard</span></a
       >
-      <button
-        id="tools"
-        title="Notes et minuteur"
-        aria-label="Notes et minuteur"
-      >
-        <i data-lucide="notebook-pen"></i><span hidden id="countdown"></span>
-      </button>
       <button id="library" title="Applications" aria-label="Applications">
         <i data-lucide="layout-grid"></i></button
       ><button id="studio" title="Studio" aria-label="Studio">
@@ -44,25 +37,103 @@
       </button>
     </header>
     <main>
-      <h1>
-        <span id="time"></span
-        ><span id="split" aria-hidden="true"
-          ><span id="hours"></span><span id="minutes"></span></span
-        ><svg id="face" aria-hidden="true" viewBox="-60 -60 120 120">
-          <circle r="58" class="rim" />
-          <g id="ticks"></g>
-          <g id="numbers"></g>
-          <g stroke="currentColor" stroke-linecap="round">
-            <line id="hour" y2="-26" stroke-width="4.6" />
-            <line id="minute" y2="-40" stroke-width="2.8" />
-            <line id="second" y1="9" y2="-44" stroke-width="1.25" />
-          </g>
-          <circle r="3.9" fill="currentColor" />
-          <circle r="1.8" class="pin" /></svg
-        ><small id="seconds"></small><small id="period"></small>
-      </h1>
+      <div id="clockArea">
+        <h1>
+          <span id="time"></span
+          ><span id="split" aria-hidden="true"
+            ><span id="hours"></span><span id="minutes"></span></span
+          ><svg id="face" aria-hidden="true" viewBox="-60 -60 120 120">
+            <circle r="58" class="rim" />
+            <g id="ticks"></g>
+            <g id="numbers"></g>
+            <g stroke="currentColor" stroke-linecap="round">
+              <line id="hour" y2="-26" stroke-width="4.6" />
+              <line id="minute" y2="-40" stroke-width="2.8" />
+              <line id="second" y1="9" y2="-44" stroke-width="1.25" />
+            </g>
+            <circle r="3.9" fill="currentColor" />
+            <circle r="1.8" class="pin" /></svg
+          ><small id="seconds"></small><small id="period"></small>
+        </h1>
+        <button
+          id="tools"
+          aria-label="Pomodoro et notes"
+          aria-keyshortcuts="P N"
+        >
+          <span>Pomodoro · P &nbsp; / &nbsp; Notes · N</span>
+        </button>
+      </div>
       <div id="date"></div>
-      <div id="world" hidden></div>
+      <div id="dateLine">
+        <div id="world" hidden></div>
+        <button hidden id="countdown"><span></span></button>
+      </div>
+      <div id="workbench" hidden>
+        <div class="focusNav">
+          <button id="timerTab" aria-controls="timerPane">
+            <i data-lucide="timer"></i>Pomodoro
+          </button>
+          <button id="noteTab" aria-controls="notePane">
+            <i data-lucide="notebook-pen"></i>Notes
+          </button>
+        </div>
+        <div id="timerPane">
+          <div class="focusRing">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="106" />
+              <circle
+                id="progress"
+                cx="110"
+                cy="110"
+                r="106"
+                pathLength="100"
+              />
+            </svg>
+            <span id="phase" role="status"></span>
+            <strong id="remaining" role="timer"></strong>
+            <div id="rounds"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="focusActions">
+            <button
+              id="resetTimer"
+              title="Réinitialiser le cycle"
+              aria-label="Réinitialiser le cycle"
+            >
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+            <button id="startTimer">
+              <i data-lucide="play"></i><i data-lucide="pause"></i><span></span>
+            </button>
+            <button
+              id="skipTimer"
+              title="Passer à la pause"
+              aria-label="Passer à la pause"
+            >
+              <i data-lucide="skip-forward"></i>
+            </button>
+          </div>
+          <p id="rhythm">
+            25 min de concentration · 5 min de pause · 15 min après 4 sessions
+          </p>
+        </div>
+        <div id="notePane" hidden>
+          <textarea
+            id="notes"
+            rows="8"
+            maxlength="16000"
+            aria-label="Bloc-notes"
+            placeholder="Une idée à garder…"
+          ></textarea>
+          <div class="noteFooter">
+            <small id="noteStatus" role="status"></small
+            ><button hidden id="replaceNote">Charger la dernière note</button
+            ><button id="noteTimer" hidden></button>
+          </div>
+        </div>
+        <button id="returnHome">
+          <i data-lucide="arrow-left"></i>Retour à l’accueil
+        </button>
+      </div>
       <div class="bar" role="search">
         <i data-lucide="search"></i>
         <input
@@ -380,34 +451,7 @@
         </div>
       </form></template
     >
-    <template id="tools-template"
-      ><div id="workbench">
-        <div class="timerRow">
-          <strong id="remaining"></strong
-          ><select id="duration" aria-label="Durée">
-            <option value="5">5 min</option>
-            <option value="15">15 min</option>
-            <option value="25" selected>25 min</option>
-            <option value="45">45 min</option>
-            <option value="60">60 min</option>
-          </select>
-        </div>
-        <div class="timerRow">
-          <button class="primary" id="startTimer">Démarrer</button
-          ><button id="resetTimer">Réinitialiser</button>
-        </div>
-        <label
-          >Bloc-notes<textarea
-            id="notes"
-            rows="6"
-            maxlength="16000"
-            placeholder="Une idée à garder…"
-          ></textarea>
-        </label>
-        <small id="noteStatus" role="status">Enregistré sur cet appareil</small
-        ><button hidden id="replaceNote">Charger la dernière note</button>
-      </div></template
-    ><template id="folder-template"><div id="folderApps"></div></template>
+    <template id="folder-template"><div id="folderApps"></div></template>
     <template id="studio-template"
       ><form id="studioForm">
         <div class="studioTabs">
@@ -571,7 +615,7 @@
               data-on="yes"
               data-off="no" /></label
           ><label class="toggle"
-            >Notes et minuteur<input
+            >Pomodoro et notes<input
               type="checkbox"
               role="switch"
               name="showTools"

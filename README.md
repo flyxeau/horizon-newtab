@@ -78,7 +78,9 @@ Télécharge l’archive de ton navigateur dans [Releases](https://github.com/fl
 
 **Apparence** permet de choisir une couleur d’accent et de masquer le profil, les notes ou la recherche. **Apps** permet d’activer les épingles, de modifier la taille et la forme des icônes et de choisir de quatre à huit colonnes sur grand écran. **Paysage** permet de masquer les étoiles ou de passer à un fond uni.
 
-**Notes et minuteur** garde le texte et le décompte sur cet appareil entre deux onglets. Le minuteur affiche la fin de la session sur la page, sans alarme système.
+**Pomodoro et notes** s’ouvre en cliquant sur l’horloge. Quand la page a le focus, utilise `P` pour le minuteur, `N` pour les notes et `Échap` pour revenir à l’accueil. Les notes et le cycle restent sur cet appareil entre deux onglets.
+
+Chaque session de 25 minutes démarre une pause automatique de 5 minutes, ou 15 minutes après la quatrième session. La prochaine session attend ton signal. Le décompte se base sur l’heure de fin, même quand les onglets sont fermés. Il n’y a pas d’alarme système. Tu peux masquer cet espace dans **Studio → Apparence**.
 
 Choisis Alpin, Forêt, Lilas ou Argile. La saison **Classique** conserve les couleurs de la 1.5. Le mode **Automatique** suit les saisons météorologiques par mois et utilise l’hémisphère du lieu choisi, par défaut celui de Paris. Les effets de saison sont décoratifs. La météo reste indépendante.
 

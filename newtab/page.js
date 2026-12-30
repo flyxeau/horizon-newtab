@@ -19,6 +19,12 @@ import {
   Folder,
   Archive,
   Compass,
+  Timer,
+  Play,
+  Pause,
+  SkipForward,
+  RotateCcw,
+  ArrowLeft,
   NotebookPen,
   SlidersHorizontal,
   ArrowUpRight,
@@ -55,6 +61,12 @@ const icons = () =>
       Folder,
       Archive,
       Compass,
+      Timer,
+      Play,
+      Pause,
+      SkipForward,
+      RotateCcw,
+      ArrowLeft,
       NotebookPen,
       SlidersHorizontal,
       ArrowUpRight,
@@ -171,7 +183,7 @@ function modal(title, selector) {
   if (!dialog.open) dialog.showModal();
 }
 $("#close").onclick = () => dialog.close();
-initTools(modal);
+initTools();
 const defaults = [
   ["Gmail", "gmail", "https://mail.google.com/"],
   ["YouTube", "youtube", "https://www.youtube.com/"],
@@ -493,7 +505,7 @@ function go() {
 }
 $("#go").onclick = go;
 document.onkeydown = (e) => {
-  if (dialog.open) return;
+  if (dialog.open || !$("#workbench").hidden || e.defaultPrevented) return;
   if (e.key === "Escape") {
     dismiss();
     search.blur();

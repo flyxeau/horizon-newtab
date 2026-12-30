@@ -9,26 +9,14 @@
     "Abrir el panel",
     "Dashboard öffnen"
   ],
-  "Dashboard": [
-    "Dashboard",
-    "Panel",
-    "Dashboard"
-  ],
+  "Dashboard": ["Dashboard", "Panel", "Dashboard"],
   "Personnaliser et partager": [
     "Customize and share",
     "Personalizar y compartir",
     "Anpassen und teilen"
   ],
-  "Changer de thème": [
-    "Switch theme",
-    "Cambiar tema",
-    "Design wechseln"
-  ],
-  "Réglages": [
-    "Settings",
-    "Ajustes",
-    "Einstellungen"
-  ],
+  "Changer de thème": ["Switch theme", "Cambiar tema", "Design wechseln"],
+  "Réglages": ["Settings", "Ajustes", "Einstellungen"],
   "Accès directs · !yt YouTube · !gh GitHub · !wiki Wikipédia": [
     "Shortcuts · !yt YouTube · !gh GitHub · !wiki Wikipedia",
     "Atajos · !yt YouTube · !gh GitHub · !wiki Wikipedia",
@@ -39,141 +27,53 @@
     "Buscar o escribir una dirección",
     "Suchen oder Adresse eingeben"
   ],
-  "Rechercher": [
-    "Search",
-    "Buscar",
-    "Suchen"
-  ],
-  "Raccourcis": [
-    "Shortcuts",
-    "Atajos",
-    "Verknüpfungen"
-  ],
+  "Rechercher": ["Search", "Buscar", "Suchen"],
+  "Raccourcis": ["Shortcuts", "Atajos", "Verknüpfungen"],
   "Ajouter un raccourci": [
     "Add shortcut",
     "Añadir atajo",
     "Verknüpfung hinzufügen"
   ],
-  "Fermer": [
-    "Close",
-    "Cerrar",
-    "Schließen"
-  ],
-  "Mon espace": [
-    "My space",
-    "Mi espacio",
-    "Mein Bereich"
-  ],
+  "Fermer": ["Close", "Cerrar", "Schließen"],
+  "Mon espace": ["My space", "Mi espacio", "Mein Bereich"],
   "Importer / Exporter": [
     "Import / Export",
     "Importar / Exportar",
     "Import / Export"
   ],
-  "Choisir une image": [
-    "Choose image",
-    "Elegir imagen",
-    "Bild wählen"
-  ],
-  "Retirer": [
-    "Remove",
-    "Quitar",
-    "Entfernen"
-  ],
+  "Choisir une image": ["Choose image", "Elegir imagen", "Bild wählen"],
+  "Retirer": ["Remove", "Quitar", "Entfernen"],
   "Nom ou pseudo": [
     "Name or nickname",
     "Nombre o alias",
     "Name oder Spitzname"
   ],
-  "Lien du profil": [
-    "Profile link",
-    "Enlace del perfil",
-    "Profillink"
-  ],
-  "facultatif": [
-    "optional",
-    "opcional",
-    "optional"
-  ],
+  "Lien du profil": ["Profile link", "Enlace del perfil", "Profillink"],
+  "facultatif": ["optional", "opcional", "optional"],
   "laisser vide pour le masquer": [
     "leave blank to hide",
     "deja vacío para ocultar",
     "zum Ausblenden leer lassen"
   ],
-  "Palette": [
-    "Palette",
-    "Paleta",
-    "Palette"
-  ],
-  "Alpin": [
-    "Alpine",
-    "Alpino",
-    "Alpin"
-  ],
-  "Forêt": [
-    "Forest",
-    "Bosque",
-    "Wald"
-  ],
-  "Lilas": [
-    "Lilac",
-    "Lila",
-    "Flieder"
-  ],
-  "Argile": [
-    "Clay",
-    "Arcilla",
-    "Ton"
-  ],
-  "Icônes": [
-    "Icons",
-    "Iconos",
-    "Symbole"
-  ],
-  "Arrondies": [
-    "Rounded",
-    "Redondeados",
-    "Abgerundet"
-  ],
-  "Rondes": [
-    "Round",
-    "Redondos",
-    "Rund"
-  ],
-  "Carrées": [
-    "Square",
-    "Cuadrados",
-    "Eckig"
-  ],
-  "Animations": [
-    "Animations",
-    "Animaciones",
-    "Animationen"
-  ],
-  "Automatiques": [
-    "Automatic",
-    "Automáticas",
-    "Automatisch"
-  ],
-  "Désactivées": [
-    "Off",
-    "Desactivadas",
-    "Aus"
-  ],
+  "Palette": ["Palette", "Paleta", "Palette"],
+  "Alpin": ["Alpine", "Alpino", "Alpin"],
+  "Forêt": ["Forest", "Bosque", "Wald"],
+  "Lilas": ["Lilac", "Lila", "Flieder"],
+  "Argile": ["Clay", "Arcilla", "Ton"],
+  "Icônes": ["Icons", "Iconos", "Symbole"],
+  "Arrondies": ["Rounded", "Redondeados", "Abgerundet"],
+  "Rondes": ["Round", "Redondos", "Rund"],
+  "Carrées": ["Square", "Cuadrados", "Eckig"],
+  "Animations": ["Animations", "Animaciones", "Animationen"],
+  "Automatiques": ["Automatic", "Automáticas", "Automatisch"],
+  "Désactivées": ["Off", "Desactivadas", "Aus"],
   "Réinitialiser le profil": [
     "Reset profile",
     "Restablecer perfil",
     "Profil zurücksetzen"
   ],
-  "Enregistrer": [
-    "Save",
-    "Guardar",
-    "Speichern"
-  ],
-  "Importer un thème": [
-    "Import theme",
-    "Importar tema",
-    "Design importieren"
-  ],
+  "Enregistrer": ["Save", "Guardar", "Speichern"],
+  "Importer un thème": ["Import theme", "Importar tema", "Design importieren"],
   "Choisis un fichier Horizon pour voir ce qu’il contient avant de l’appliquer.": [
     "Choose a Horizon file to preview it before applying.",
     "Elige un archivo de Horizon para revisarlo antes de aplicarlo.",
@@ -184,16 +84,8 @@
     "Elegir archivo JSON",
     "JSON-Datei wählen"
   ],
-  "Appliquer le thème": [
-    "Apply theme",
-    "Aplicar tema",
-    "Design anwenden"
-  ],
-  "Exporter mon thème": [
-    "Export theme",
-    "Exportar tema",
-    "Design exportieren"
-  ],
+  "Appliquer le thème": ["Apply theme", "Aplicar tema", "Design anwenden"],
+  "Exporter mon thème": ["Export theme", "Exportar tema", "Design exportieren"],
   "Le fichier reprend l’apparence enregistrée, l’horloge et les animations. La localisation et les autorisations restent privées.": [
     "Includes saved appearance, clock and animations. Location and permissions stay private.",
     "Incluye estilo, reloj y animaciones. Tu ubicación y permisos siguen siendo privados.",
@@ -214,41 +106,13 @@
     "Revisa los enlaces antes de compartir. Pueden contener datos privados.",
     "Prüfe die Links vor dem Teilen. Sie können private Daten enthalten."
   ],
-  "Exporter en JSON": [
-    "Export JSON",
-    "Exportar JSON",
-    "JSON exportieren"
-  ],
-  "Nom": [
-    "Name",
-    "Nombre",
-    "Name"
-  ],
-  "Mon service": [
-    "My service",
-    "Mi servicio",
-    "Mein Dienst"
-  ],
-  "Dossier": [
-    "Folder",
-    "Carpeta",
-    "Ordner"
-  ],
-  "Ex. Homelab": [
-    "e.g. Homelab",
-    "Ej. Homelab",
-    "z. B. Homelab"
-  ],
-  "Adresse": [
-    "Address",
-    "Dirección",
-    "Adresse"
-  ],
-  "Icône": [
-    "Icon",
-    "Icono",
-    "Symbol"
-  ],
+  "Exporter en JSON": ["Export JSON", "Exportar JSON", "JSON exportieren"],
+  "Nom": ["Name", "Nombre", "Name"],
+  "Mon service": ["My service", "Mi servicio", "Mein Dienst"],
+  "Dossier": ["Folder", "Carpeta", "Ordner"],
+  "Ex. Homelab": ["e.g. Homelab", "Ej. Homelab", "z. B. Homelab"],
+  "Adresse": ["Address", "Dirección", "Adresse"],
+  "Icône": ["Icon", "Icono", "Symbol"],
   "Initiale ou image personnalisée": [
     "Initial or custom image",
     "Inicial o imagen propia",
@@ -259,56 +123,24 @@
     "URL de imagen (opcional)",
     "Bild-URL (optional)"
   ],
-  "Supprimer": [
-    "Delete",
-    "Eliminar",
-    "Löschen"
-  ],
-  "Reculer": [
-    "Move back",
-    "Mover atrás",
-    "Zurück"
-  ],
-  "Avancer": [
-    "Move forward",
-    "Mover adelante",
-    "Vor"
-  ],
-  "Thème": [
-    "Theme",
-    "Tema",
-    "Design"
-  ],
+  "Supprimer": ["Delete", "Eliminar", "Löschen"],
+  "Reculer": ["Move back", "Mover atrás", "Zurück"],
+  "Avancer": ["Move forward", "Mover adelante", "Vor"],
+  "Thème": ["Theme", "Tema", "Design"],
   "Suivre le navigateur": [
     "Use browser setting",
     "Seguir al navegador",
     "Wie im Browser"
   ],
-  "Clair": [
-    "Light",
-    "Claro",
-    "Hell"
-  ],
-  "Sombre": [
-    "Dark",
-    "Oscuro",
-    "Dunkel"
-  ],
-  "Horloge": [
-    "Clock",
-    "Reloj",
-    "Uhr"
-  ],
+  "Clair": ["Light", "Claro", "Hell"],
+  "Sombre": ["Dark", "Oscuro", "Dunkel"],
+  "Horloge": ["Clock", "Reloj", "Uhr"],
   "Heures et minutes": [
     "Hours and minutes",
     "Horas y minutos",
     "Stunden und Minuten"
   ],
-  "Avec les secondes": [
-    "With seconds",
-    "Con segundos",
-    "Mit Sekunden"
-  ],
+  "Avec les secondes": ["With seconds", "Con segundos", "Mit Sekunden"],
   "Lieu et horaires du soleil": [
     "Location and sun times",
     "Ubicación y horas de sol",
@@ -319,21 +151,9 @@
     "Mi ubicación · automática",
     "Mein Standort · automatisch"
   ],
-  "Horaires manuels": [
-    "Manual times",
-    "Horario manual",
-    "Manuelle Zeiten"
-  ],
-  "Lever": [
-    "Sunrise",
-    "Amanecer",
-    "Sonnenaufgang"
-  ],
-  "Coucher": [
-    "Sunset",
-    "Atardecer",
-    "Sonnenuntergang"
-  ],
+  "Horaires manuels": ["Manual times", "Horario manual", "Manuelle Zeiten"],
+  "Lever": ["Sunrise", "Amanecer", "Sonnenaufgang"],
+  "Coucher": ["Sunset", "Atardecer", "Sonnenuntergang"],
   "Météo du paysage": [
     "Landscape weather",
     "Clima del paisaje",
@@ -344,246 +164,58 @@
     "Horizon 1.6.0 · Por",
     "Horizon 1.6.0 · Von"
   ],
-  "Accent": [
-    "Accent",
-    "Acento",
-    "Akzent"
-  ],
-  "Menthe": [
-    "Mint",
-    "Menta",
-    "Minze"
-  ],
-  "Rose": [
-    "Pink",
-    "Rosa",
-    "Rosa"
-  ],
-  "Abricot": [
-    "Apricot",
-    "Albaricoque",
-    "Aprikose"
-  ],
-  "Ciel": [
-    "Sky",
-    "Cielo",
-    "Himmel"
-  ],
-  "Violet": [
-    "Purple",
-    "Violeta",
-    "Violett"
-  ],
-  "Volets": [
-    "Flip",
-    "Placas",
-    "Klappuhr"
-  ],
-  "Cadran": [
-    "Analog",
-    "Analógico",
-    "Analog"
-  ],
-  "Taille": [
-    "Size",
-    "Tamaño",
-    "Größe"
-  ],
-  "Petite": [
-    "Small",
-    "Pequeño",
-    "Klein"
-  ],
-  "Normale": [
-    "Medium",
-    "Mediano",
-    "Normal"
-  ],
-  "Grande": [
-    "Large",
-    "Grande",
-    "Groß"
-  ],
-  "Date": [
-    "Date",
-    "Fecha",
-    "Datum"
-  ],
-  "Complète": [
-    "Full",
-    "Completa",
-    "Vollständig"
-  ],
-  "Sans année": [
-    "No year",
-    "Sin año",
-    "Ohne Jahr"
-  ],
-  "Masquée": [
-    "Hidden",
-    "Oculta",
-    "Aus"
-  ],
-  "Format": [
-    "Format",
-    "Formato",
-    "Format"
-  ],
-  "24 heures": [
-    "24 hours",
-    "24 horas",
-    "24 Stunden"
-  ],
-  "12 heures": [
-    "12 hours",
-    "12 horas",
-    "12 Stunden"
-  ],
-  "Secondes": [
-    "Seconds",
-    "Segundos",
-    "Sekunden"
-  ],
-  "Masquées": [
-    "Hidden",
-    "Ocultos",
-    "Aus"
-  ],
-  "Visibles": [
-    "Visible",
-    "Visibles",
-    "Ein"
-  ],
-  "Saison": [
-    "Season",
-    "Estación",
-    "Jahreszeit"
-  ],
-  "Classique": [
-    "Classic",
-    "Clásica",
-    "Klassisch"
-  ],
-  "Automatique": [
-    "Automatic",
-    "Automática",
-    "Automatisch"
-  ],
-  "Printemps": [
-    "Spring",
-    "Primavera",
-    "Frühling"
-  ],
-  "Été": [
-    "Summer",
-    "Verano",
-    "Sommer"
-  ],
-  "Automne": [
-    "Autumn",
-    "Otoño",
-    "Herbst"
-  ],
-  "Hiver": [
-    "Winter",
-    "Invierno",
-    "Winter"
-  ],
-  "Paysage": [
-    "Landscape",
-    "Paisaje",
-    "Panorama"
-  ],
-  "Lune": [
-    "Moon",
-    "Luna",
-    "Mond"
-  ],
-  "Pleine": [
-    "Full",
-    "Llena",
-    "Vollmond"
-  ],
-  "Phase réelle": [
-    "Actual phase",
-    "Fase real",
-    "Mondphase"
-  ],
-  "Étoiles filantes": [
-    "Shooting stars",
-    "Estrellas fugaces",
-    "Sternschnuppen"
-  ],
-  "Activées": [
-    "On",
-    "Activadas",
-    "Ein"
-  ],
-  "Affichage": [
-    "Layout",
-    "Vista",
-    "Ansicht"
-  ],
-  "Tout afficher": [
-    "Show all",
-    "Mostrar todo",
-    "Alles"
-  ],
-  "Recherche": [
-    "Search",
-    "Búsqueda",
-    "Suche"
-  ],
-  "Minimaliste": [
-    "Minimal",
-    "Minimalista",
-    "Minimal"
-  ],
-  "Réinitialiser": [
-    "Reset",
-    "Restablecer",
-    "Zurücksetzen"
-  ],
-  "Langue": [
-    "Language",
-    "Idioma",
-    "Sprache"
-  ],
+  "Accent": ["Accent", "Acento", "Akzent"],
+  "Menthe": ["Mint", "Menta", "Minze"],
+  "Rose": ["Pink", "Rosa", "Rosa"],
+  "Abricot": ["Apricot", "Albaricoque", "Aprikose"],
+  "Ciel": ["Sky", "Cielo", "Himmel"],
+  "Violet": ["Purple", "Violeta", "Violett"],
+  "Volets": ["Flip", "Placas", "Klappuhr"],
+  "Cadran": ["Analog", "Analógico", "Analog"],
+  "Taille": ["Size", "Tamaño", "Größe"],
+  "Petite": ["Small", "Pequeño", "Klein"],
+  "Normale": ["Medium", "Mediano", "Normal"],
+  "Grande": ["Large", "Grande", "Groß"],
+  "Date": ["Date", "Fecha", "Datum"],
+  "Complète": ["Full", "Completa", "Vollständig"],
+  "Sans année": ["No year", "Sin año", "Ohne Jahr"],
+  "Masquée": ["Hidden", "Oculta", "Aus"],
+  "Format": ["Format", "Formato", "Format"],
+  "24 heures": ["24 hours", "24 horas", "24 Stunden"],
+  "12 heures": ["12 hours", "12 horas", "12 Stunden"],
+  "Secondes": ["Seconds", "Segundos", "Sekunden"],
+  "Masquées": ["Hidden", "Ocultos", "Aus"],
+  "Visibles": ["Visible", "Visibles", "Ein"],
+  "Saison": ["Season", "Estación", "Jahreszeit"],
+  "Classique": ["Classic", "Clásica", "Klassisch"],
+  "Automatique": ["Automatic", "Automática", "Automatisch"],
+  "Printemps": ["Spring", "Primavera", "Frühling"],
+  "Été": ["Summer", "Verano", "Sommer"],
+  "Automne": ["Autumn", "Otoño", "Herbst"],
+  "Hiver": ["Winter", "Invierno", "Winter"],
+  "Paysage": ["Landscape", "Paisaje", "Panorama"],
+  "Lune": ["Moon", "Luna", "Mond"],
+  "Pleine": ["Full", "Llena", "Vollmond"],
+  "Phase réelle": ["Actual phase", "Fase real", "Mondphase"],
+  "Étoiles filantes": ["Shooting stars", "Estrellas fugaces", "Sternschnuppen"],
+  "Activées": ["On", "Activadas", "Ein"],
+  "Affichage": ["Layout", "Vista", "Ansicht"],
+  "Tout afficher": ["Show all", "Mostrar todo", "Alles"],
+  "Recherche": ["Search", "Búsqueda", "Suche"],
+  "Minimaliste": ["Minimal", "Minimalista", "Minimal"],
+  "Réinitialiser": ["Reset", "Restablecer", "Zurücksetzen"],
+  "Langue": ["Language", "Idioma", "Sprache"],
   "Notes et minuteur": [
     "Notes and timer",
     "Notas y temporizador",
     "Notizen und Timer"
   ],
-  "Durée": [
-    "Duration",
-    "Duración",
-    "Dauer"
-  ],
-  "Démarrer": [
-    "Start",
-    "Iniciar",
-    "Start"
-  ],
-  "Pause": [
-    "Pause",
-    "Pausar",
-    "Pause"
-  ],
-  "Reprendre": [
-    "Resume",
-    "Reanudar",
-    "Fortsetzen"
-  ],
-  "Terminé": [
-    "Done",
-    "Listo",
-    "Fertig"
-  ],
-  "Bloc-notes": [
-    "Notepad",
-    "Bloc de notas",
-    "Notizblock"
-  ],
+  "Durée": ["Duration", "Duración", "Dauer"],
+  "Démarrer": ["Start", "Iniciar", "Start"],
+  "Pause": ["Pause", "Pausar", "Pause"],
+  "Reprendre": ["Resume", "Reanudar", "Fortsetzen"],
+  "Terminé": ["Done", "Listo", "Fertig"],
+  "Bloc-notes": ["Notepad", "Bloc de notas", "Notizblock"],
   "Une idée à garder…": [
     "Something to remember…",
     "Una idea para recordar…",
@@ -609,116 +241,36 @@
     "Espacio insuficiente.",
     "Speicher voll."
   ],
-  "Apparence": [
-    "Appearance",
-    "Aspecto",
-    "Aussehen"
-  ],
-  "Style du cadran": [
-    "Clock face",
-    "Esfera",
-    "Zifferblatt"
-  ],
-  "Index": [
-    "Markers",
-    "Marcas",
-    "Striche"
-  ],
-  "Chiffres": [
-    "Numbers",
-    "Números",
-    "Zahlen"
-  ],
-  "Épuré": [
-    "Minimal",
-    "Simple",
-    "Schlicht"
-  ],
-  "Typographie": [
-    "Typeface",
-    "Tipografía",
-    "Schrift"
-  ],
-  "Par défaut": [
-    "Default",
-    "Predeterminada",
-    "Standard"
-  ],
-  "Sérif": [
-    "Serif",
-    "Serifa",
-    "Serifen"
-  ],
-  "Gras": [
-    "Bold",
-    "Negrita",
-    "Fett"
-  ],
-  "Fine": [
-    "Thin",
-    "Fina",
-    "Dünn"
-  ],
+  "Apparence": ["Appearance", "Aspecto", "Aussehen"],
+  "Style du cadran": ["Clock face", "Esfera", "Zifferblatt"],
+  "Index": ["Markers", "Marcas", "Striche"],
+  "Chiffres": ["Numbers", "Números", "Zahlen"],
+  "Épuré": ["Minimal", "Simple", "Schlicht"],
+  "Typographie": ["Typeface", "Tipografía", "Schrift"],
+  "Par défaut": ["Default", "Predeterminada", "Standard"],
+  "Sérif": ["Serif", "Serifa", "Serifen"],
+  "Gras": ["Bold", "Negrita", "Fett"],
+  "Fine": ["Thin", "Fina", "Dünn"],
   "Deuxième fuseau": [
     "Second time zone",
     "Segunda zona horaria",
     "Zweite Zeitzone"
   ],
-  "Désactivé": [
-    "Off",
-    "Desactivado",
-    "Aus"
-  ],
-  "Colonnes": [
-    "Columns",
-    "Columnas",
-    "Spalten"
-  ],
-  "Noms des apps": [
-    "App names",
-    "Nombres",
-    "App-Namen"
-  ],
-  "Masqués": [
-    "Hidden",
-    "Ocultos",
-    "Aus"
-  ],
-  "Taille des icônes": [
-    "Icon size",
-    "Tamaño de icono",
-    "Symbolgröße"
-  ],
+  "Désactivé": ["Off", "Desactivado", "Aus"],
+  "Colonnes": ["Columns", "Columnas", "Spalten"],
+  "Noms des apps": ["App names", "Nombres", "App-Namen"],
+  "Masqués": ["Hidden", "Ocultos", "Aus"],
+  "Taille des icônes": ["Icon size", "Tamaño de icono", "Symbolgröße"],
   "Accent personnalisé": [
     "Custom accent",
     "Color personalizado",
     "Eigene Akzentfarbe"
   ],
-  "Décor": [
-    "Background",
-    "Fondo",
-    "Hintergrund"
-  ],
-  "Fond uni": [
-    "Solid color",
-    "Color uniforme",
-    "Einfarbig"
-  ],
-  "Étoiles": [
-    "Stars",
-    "Estrellas",
-    "Sterne"
-  ],
-  "Aperçu ·": [
-    "Preview ·",
-    "Vista previa ·",
-    "Vorschau ·"
-  ],
-  "Modifier la météo": [
-    "Change weather",
-    "Cambiar clima",
-    "Wetter ändern"
-  ],
+  "Décor": ["Background", "Fondo", "Hintergrund"],
+  "Fond uni": ["Solid color", "Color uniforme", "Einfarbig"],
+  "Étoiles": ["Stars", "Estrellas", "Sterne"],
+  "Aperçu ·": ["Preview ·", "Vista previa ·", "Vorschau ·"],
+  "Modifier la météo": ["Change weather", "Cambiar clima", "Wetter ändern"],
   "Passer au thème clair": [
     "Switch to light mode",
     "Cambiar a modo claro",
@@ -729,16 +281,8 @@
     "Cambiar a modo oscuro",
     "Dunkles Design wählen"
   ],
-  "Wikipédia": [
-    "Wikipedia",
-    "Wikipedia",
-    "Wikipedia"
-  ],
-  "Dossier ·": [
-    "Folder ·",
-    "Carpeta ·",
-    "Ordner ·"
-  ],
+  "Wikipédia": ["Wikipedia", "Wikipedia", "Wikipedia"],
+  "Dossier ·": ["Folder ·", "Carpeta ·", "Ordner ·"],
   "Glisser pour déplacer": [
     "Drag to reorder",
     "Arrastrar para mover",
@@ -749,16 +293,8 @@
     "Añade tu primer atajo.",
     "Erste Verknüpfung hinzufügen."
   ],
-  "Terminer": [
-    "Done",
-    "Listo",
-    "Fertig"
-  ],
-  "Gérer": [
-    "Manage",
-    "Gestionar",
-    "Bearbeiten"
-  ],
+  "Terminer": ["Done", "Listo", "Fertig"],
+  "Gérer": ["Manage", "Gestionar", "Bearbeiten"],
   "Modifier le raccourci": [
     "Edit shortcut",
     "Editar atajo",
@@ -774,11 +310,7 @@
     "Búsqueda disponible en la extensión",
     "Suche in der Erweiterung verfügbar"
   ],
-  "Personnaliser": [
-    "Customize",
-    "Personalizar",
-    "Anpassen"
-  ],
+  "Personnaliser": ["Customize", "Personalizar", "Anpassen"],
   "· Coordonnées arrondies à 0,1° envoyées à": [
     "· Coordinates rounded to 0.1° sent to",
     "· Coordenadas redondeadas a 0,1° enviadas a",
@@ -794,11 +326,7 @@
     "Simulación local sin consultas del tiempo.",
     "Lokale Simulation ohne Wetterabfrage."
   ],
-  "· selon la saison": [
-    "· seasonal",
-    "· según la estación",
-    "· saisonal"
-  ],
+  "· selon la saison": ["· seasonal", "· según la estación", "· saisonal"],
   "Autorise la localisation en enregistrant.": [
     "Allow location access when saving.",
     "Permite el acceso a tu ubicación al guardar.",
@@ -829,81 +357,29 @@
     "Ubicación no disponible. Permite el acceso o elige una ciudad u horarios manuales. Se conservan los ajustes anteriores.",
     "Standort nicht verfügbar. Zugriff erlauben, Stadt wählen oder Zeiten eingeben. Bisherige Einstellungen bleiben erhalten."
   ],
-  "Désactivée": [
-    "Off",
-    "Desactivado",
-    "Aus"
-  ],
+  "Désactivée": ["Off", "Desactivado", "Aus"],
   "Météo locale en direct": [
     "Live local weather",
     "Tiempo local en directo",
     "Aktuelles Wetter vor Ort"
   ],
-  "Nuages": [
-    "Clouds",
-    "Nubes",
-    "Wolken"
-  ],
-  "Pluie": [
-    "Rain",
-    "Lluvia",
-    "Regen"
-  ],
-  "Neige": [
-    "Snow",
-    "Nieve",
-    "Schnee"
-  ],
-  "Brouillard": [
-    "Fog",
-    "Niebla",
-    "Nebel"
-  ],
-  "Orage": [
-    "Thunderstorm",
-    "Tormenta",
-    "Gewitter"
-  ],
-  "Ma position": [
-    "My location",
-    "Mi ubicación",
-    "Mein Standort"
-  ],
+  "Nuages": ["Clouds", "Nubes", "Wolken"],
+  "Pluie": ["Rain", "Lluvia", "Regen"],
+  "Neige": ["Snow", "Nieve", "Schnee"],
+  "Brouillard": ["Fog", "Niebla", "Nebel"],
+  "Orage": ["Thunderstorm", "Tormenta", "Gewitter"],
+  "Ma position": ["My location", "Mi ubicación", "Mein Standort"],
   "Météo indisponible": [
     "Weather unavailable",
     "Tiempo no disponible",
     "Wetter nicht verfügbar"
   ],
-  "Météo…": [
-    "Weather…",
-    "Tiempo…",
-    "Wetter…"
-  ],
-  "Ciel dégagé": [
-    "Clear sky",
-    "Despejado",
-    "Klar"
-  ],
-  "· En cache": [
-    "· Cached",
-    "· En caché",
-    "· Gespeichert"
-  ],
-  "· Coucher": [
-    "· Sunset",
-    "· Atardecer",
-    "· Sonnenuntergang"
-  ],
-  "Jour polaire": [
-    "Polar day",
-    "Día polar",
-    "Polartag"
-  ],
-  "Nuit polaire": [
-    "Polar night",
-    "Noche polar",
-    "Polarnacht"
-  ],
+  "Météo…": ["Weather…", "Tiempo…", "Wetter…"],
+  "Ciel dégagé": ["Clear sky", "Despejado", "Klar"],
+  "· En cache": ["· Cached", "· En caché", "· Gespeichert"],
+  "· Coucher": ["· Sunset", "· Atardecer", "· Sonnenuntergang"],
+  "Jour polaire": ["Polar day", "Día polar", "Polartag"],
+  "Nuit polaire": ["Polar night", "Noche polar", "Polarnacht"],
   "Fichier Horizon invalide ou incompatible.": [
     "Invalid or incompatible Horizon file.",
     "Archivo de Horizon no válido o incompatible.",
@@ -939,11 +415,7 @@
     "Perfil y enlaces de",
     "Profil und Links von"
   ],
-  "raccourcis": [
-    "shortcuts",
-    "atajos",
-    "Verknüpfungen"
-  ],
+  "raccourcis": ["shortcuts", "atajos", "Verknüpfungen"],
   "Images distantes chargées à l’ouverture": [
     "Remote images loaded on opening",
     "Imágenes externas al abrir",
@@ -959,46 +431,14 @@
     "Tema no válido. No se aplicaron cambios.",
     "Ungültiges Design. Keine Änderungen übernommen."
   ],
-  "Épinglées": [
-    "Pinned",
-    "Fijadas",
-    "Angeheftet"
-  ],
-  "Toutes les apps": [
-    "All apps",
-    "Todas las apps",
-    "Alle Apps"
-  ],
-  "Non épinglées": [
-    "Unpinned",
-    "Sin fijar",
-    "Nicht angeheftet"
-  ],
-  "Découvrir": [
-    "Discover",
-    "Descubrir",
-    "Entdecken"
-  ],
-  "Applications": [
-    "Apps",
-    "Aplicaciones",
-    "Apps"
-  ],
-  "Dossiers": [
-    "Folders",
-    "Carpetas",
-    "Ordner"
-  ],
-  "Rechercher une app…": [
-    "Search apps…",
-    "Buscar una app…",
-    "Apps suchen…"
-  ],
-  "Ajouter": [
-    "Add",
-    "Añadir",
-    "Hinzufügen"
-  ],
+  "Épinglées": ["Pinned", "Fijadas", "Angeheftet"],
+  "Toutes les apps": ["All apps", "Todas las apps", "Alle Apps"],
+  "Non épinglées": ["Unpinned", "Sin fijar", "Nicht angeheftet"],
+  "Découvrir": ["Discover", "Descubrir", "Entdecken"],
+  "Applications": ["Apps", "Aplicaciones", "Apps"],
+  "Dossiers": ["Folders", "Carpetas", "Ordner"],
+  "Rechercher une app…": ["Search apps…", "Buscar una app…", "Apps suchen…"],
+  "Ajouter": ["Add", "Añadir", "Hinzufügen"],
   "Adresse à compléter": [
     "Enter an address",
     "Añadir dirección",
@@ -1009,16 +449,8 @@
     "Fijar al inicio",
     "An Startseite anheften"
   ],
-  "Désépingler": [
-    "Unpin",
-    "Desfijar",
-    "Loslösen"
-  ],
-  "Aucun résultat": [
-    "No results",
-    "Sin resultados",
-    "Keine Treffer"
-  ],
+  "Désépingler": ["Unpin", "Desfijar", "Loslösen"],
+  "Aucun résultat": ["No results", "Sin resultados", "Keine Treffer"],
   "Aucune application ici": [
     "No apps here",
     "No hay aplicaciones",
@@ -1034,44 +466,50 @@
     "Formato de 12 horas",
     "12-Stunden-Format"
   ],
-  "Une seule rangée": [
-    "Single row",
-    "Una sola fila",
-    "Nur eine Reihe"
-  ],
+  "Une seule rangée": ["Single row", "Una sola fila", "Nur eine Reihe"],
   "Gérer mes applications": [
     "Manage apps",
     "Gestionar mis apps",
     "Apps verwalten"
   ],
-  "Hauteur": [
-    "Height",
-    "Altura",
-    "Höhe"
-  ],
-  "Profil": [
-    "Profile",
-    "Perfil",
-    "Profil"
-  ],
-  "Barre de recherche": [
-    "Search bar",
-    "Barra de búsqueda",
-    "Suchleiste"
-  ],
-  "Applications épinglées": [
-    "Pinned apps",
-    "Apps fijadas",
-    "Angeheftete Apps"
-  ],
+  "Hauteur": ["Height", "Altura", "Höhe"],
+  "Profil": ["Profile", "Perfil", "Profil"],
+  "Barre de recherche": ["Search bar", "Barra de búsqueda", "Suchleiste"],
+  "Applications épinglées": ["Pinned apps", "Apps fijadas", "Angeheftete Apps"],
   "Enregistrer et ouvrir les apps": [
     "Save and open apps",
     "Guardar y abrir apps",
     "Speichern und Apps öffnen"
   ],
-  "Phase de la lune": [
-    "Moon phase",
-    "Fase lunar",
-    "Mondphase"
-  ]
+  "Phase de la lune": ["Moon phase", "Fase lunar", "Mondphase"],
+  "Pomodoro et notes": [
+    "Pomodoro and notes",
+    "Pomodoro y notas",
+    "Pomodoro und Notizen"
+  ],
+  "Pomodoro · P / Notes · N": [
+    "Pomodoro · P / Notes · N",
+    "Pomodoro · P / Notas · N",
+    "Pomodoro · P / Notizen · N"
+  ],
+  "Notes": ["Notes", "Notas", "Notizen"],
+  "Retour à l’accueil": ["Back to home", "Volver al inicio", "Zur Startseite"],
+  "Concentration": ["Focus", "Concentración", "Fokus"],
+  "Pause courte": ["Short break", "Pausa corta", "Kurze Pause"],
+  "Pause longue": ["Long break", "Pausa larga", "Lange Pause"],
+  "Réinitialiser le cycle": [
+    "Reset cycle",
+    "Reiniciar el ciclo",
+    "Zyklus zurücksetzen"
+  ],
+  "Passer à la pause": ["Skip to break", "Pasar al descanso", "Zur Pause"],
+  "Finir la pause": ["End break", "Terminar descanso", "Pause beenden"],
+  "25 min de concentration · 5 min de pause · 15 min après 4 sessions": [
+    "25 min of focus · 5 min break · 15 min after 4 sessions",
+    "25 min de concentración · 5 min de pausa · 15 min tras 4 sesiones",
+    "25 Min. Fokus · 5 Min. Pause · 15 Min. nach 4 Einheiten"
+  ],
+  "En pause": ["Paused", "En pausa", "Pausiert"],
+  "À toi de jouer": ["Ready", "Todo listo", "Bereit"],
+  "Pause terminée": ["Break complete", "Descanso terminado", "Pause beendet"]
 }
