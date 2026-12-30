@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import assert from "node:assert/strict";
 const root = resolve("extension");
 const ctx = await chromium.launchPersistentContext("", {
+  locale: "fr-FR",
   channel: "chromium",
   args: ["--disable-extensions-except=" + root, "--load-extension=" + root],
   viewport: { width: 1250, height: 910 },
