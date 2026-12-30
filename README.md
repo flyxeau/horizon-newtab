@@ -16,12 +16,30 @@
 
 L’horloge, les raccourcis et les animations fonctionnent hors ligne. La barre de recherche utilise le moteur par défaut du navigateur.
 
+## Horizon 1.6
+
+![Accueil en hiver avec cadran analogique, heure de Tokyo et dossier Homelab](assets/accueil.png)
+
+**Compose ton nouvel onglet.** Dans le Studio, essaie une horloge, une couleur d’accent ou une saison. Dans la bibliothèque, épingle les applications que tu veux garder à portée de clic et regroupe les autres par dossier.
+
+| Studio · Couleurs et apparence | Horloge · Cadran et deuxième fuseau |
+| :---: | :---: |
+| ![Studio avec la palette Lilas et un accent ambre](assets/studio.png) | ![Choix du cadran analogique et du fuseau de Tokyo](assets/cadran.png) |
+| **Applications · Bibliothèque et épingles** | **Pomodoro · Travail et pauses** |
+| ![Bibliothèque des applications](assets/bibliotheque.png) | ![Cycle de concentration en cours](assets/pomodoro.png) |
+
+**Garde le fil de ta session.** Clique sur l’horloge pour lancer un Pomodoro, puis passe aux notes. Le décompte reste visible dans le carnet.
+
+![Carnet avec recherche, note épinglée et minuteur actif](assets/carnet.png)
+
+## Du matin au soir
+
 <table>
 <tr><td width="50%"><img src="assets/matin.png" alt="Horizon à l’aube en mode clair"></td><td width="50%"><img src="assets/nuit.png" alt="Horizon sous un ciel étoilé en mode sombre"></td></tr>
 <tr><td align="center"><b>07 h 12</b> · Lever du soleil</td><td align="center"><b>22 h 35</b> · Nuit étoilée</td></tr>
 </table>
 
-## Les quatre palettes de la version 1.5
+## Les quatre palettes
 
 À 23 h 15, le même paysage prend quatre teintes. La palette colore aussi les nuages, la pluie et les fenêtres de réglages. En mode clair, le ciel nocturne se fond progressivement derrière les raccourcis.
 
@@ -70,7 +88,7 @@ Télécharge l’archive de ton navigateur dans [Releases](https://github.com/fl
 
 **Thèmes** · Exporte ton style en JSON pour le partager. Le profil et les raccourcis restent exclus par défaut. Vérifie les liens si tu choisis de les joindre.
 
-### Studio 1.6
+### Studio et outils
 
 **Réglages → Langue** permet de suivre le navigateur ou de choisir le français, l’anglais, l’espagnol ou l’allemand. Ce choix reste sur l’appareil.
 
@@ -96,10 +114,12 @@ Les préfixes `!yt`, `!gh` et `!wiki` suivis d’une espace et de ta requête ou
 
 | Touche | Action |
 | --- | --- |
+| <kbd>N</kbd> | Ouvrir le carnet |
+| <kbd>P</kbd> | Ouvrir le Pomodoro |
 | <kbd>/</kbd> | Placer le curseur dans la recherche quand la page a le focus |
 | <kbd>↑</kbd> <kbd>↓</kbd> | Parcourir les raccourcis suggérés |
 | <kbd>Entrée</kbd> | Ouvrir la sélection, visiter une adresse ou lancer une recherche |
-| <kbd>Échap</kbd> | Fermer les suggestions ou la fenêtre de réglages |
+| <kbd>Échap</kbd> | Fermer les suggestions, quitter les réglages ou revenir à l’accueil depuis le carnet et le minuteur |
 
 ## Sous le capot
 

@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 const root = resolve("extension");
 const ctx = await chromium.launchPersistentContext("", {
+  locale: "fr-FR",
   channel: "chromium",
   args: ["--disable-extensions-except=" + root, "--load-extension=" + root],
   viewport: { width: 1280, height: 800 },
@@ -61,10 +62,13 @@ try {
     ["lilac", "light", "rain", "lilas"],
     ["clay", "light", "off", "argile"],
   ]) {
-    await p.evaluate(([color, mode]) => {
-      localStorage.tabPalette = color;
-      localStorage.weatherMode = mode;
-    }, [palette, weather]);
+    await p.evaluate(
+      ([color, mode]) => {
+        localStorage.tabPalette = color;
+        localStorage.weatherMode = mode;
+      },
+      [palette, weather],
+    );
     await scene(23, 15, scheme);
     await capture(name);
     if (palette === "forest") {
@@ -100,6 +104,104 @@ try {
     await view.evaluate(() => document.fonts.ready);
     await view.screenshot({ path: file });
   }
+  await p.setViewportSize({ width: 1420, height: 840 });
+  await p.clock.setFixedTime(new Date(2026, 11, 30, 22, 10, 37));
+  await p.reload();
+  await p.waitForSelector(".app");
+  const snap = async (name) => {
+    await p.mouse.move(10, 10);
+    await p.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(
+        [...document.images].filter((i) => i.src).map((i) => i.decode()),
+      );
+    });
+    await capture(name);
+  };
+  await p.click("#studio");
+  const tab = (name) => p.click("[data-panel=" + name + "Pane]");
+  const pick = (name, v) =>
+    ["moon", "seconds"].includes(name)
+      ? p.click("[name=" + name + "]")
+      : p.click("[data-choice=" + name + '][value="' + v + '"]');
+  await tab("look");
+  await p.click("[data-preset=lilac]");
+  await p.click("[data-accent=amber]");
+  await snap("studio");
+  await tab("scene");
+  await pick("season", "winter");
+  await pick("moon", "real");
+  await tab("clock");
+  await p.click("[data-dial=analog]");
+  await pick("size", "large");
+  await pick("faceStyle", "numbers");
+  await pick("seconds", "yes");
+  await p.click("[name=zone]");
+  await p.selectOption("[name=worldZone]", "Asia/Tokyo");
+  await snap("cadran");
+  await p.click("#studioForm .primary");
+  await p.evaluate(() => {
+    const initial = [
+      ["Gmail", "gmail"],
+      ["YouTube", "youtube"],
+      ["Drive", "google-drive"],
+      ["GitHub", "github"],
+      ["Wikipédia", "wikipedia"],
+      ["Spotify", "spotify"],
+    ];
+    const local = [
+      ["Proxmox", "proxmox"],
+      ["Grafana", "grafana"],
+      ["Nextcloud", "nextcloud"],
+      ["Jellyfin", "jellyfin"],
+    ];
+    const all = [...initial, ...local].map(([name, img], i) => ({
+      name,
+      img,
+      folder: i > 5 ? "Homelab" : "",
+      url:
+        i > 5
+          ? "https://" + img + ".example.org/"
+          : document.querySelectorAll("#apps a")[i].href,
+      pinned: i !== 2,
+    }));
+    localStorage.tabApps = JSON.stringify(all);
+  });
+  await p.reload();
+  await p.waitForSelector(".folder");
+  await snap("accueil");
+  await p.click("#library");
+  await snap("bibliotheque");
+  await p.click("#close");
+  await p.click("#tools");
+  await p.click("#startTimer");
+  await p.evaluate(() => {
+    localStorage.horizonTimer = JSON.stringify({
+      phase: "focus",
+      round: 2,
+      minutes: 25,
+      end: Date.now() + 1032000,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
+  await snap("pomodoro");
+  await p.click("#noteTab");
+  for (const [title, body] of [
+    ["À écouter", "La sélection du vendredi"],
+    ["Homelab", "Vérifier les sauvegardes"],
+    ["Week-end", "Trouver un refuge en altitude"],
+    [
+      "Idées pour Horizon",
+      "Dessiner un paysage côtier au coucher du soleil.\n\n• Animer le reflet du phare sur la mer\n• Tester la palette Forêt au crépuscule\n• Ajouter quelques étoiles filantes",
+    ],
+  ]) {
+    await p.click("#newNote");
+    await p.fill("#noteTitle", title);
+    await p.fill("#notes", body);
+  }
+  await p.click("#pinNote");
+  await p.mouse.move(10, 10);
+  await snap("carnet");
 } finally {
   await ctx.close();
 }
